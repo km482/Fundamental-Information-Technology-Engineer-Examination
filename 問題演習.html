@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FE 問題演習</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.screen{display:none}.screen.active{display:block}
+.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.mode h3{margin:.1em 0 .3em}
+.catlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px 12px;margin:8px 0;font-size:15px}
+.catlist label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.qbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.timer.low{color:var(--ng)}
+.qtext{font-size:17px;margin:10px 0 12px;white-space:pre-wrap}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:10px;text-align:left;font:inherit;padding:11px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;line-height:1.6}
+.choice:hover{border-color:var(--accent)}
+.choice .lb{font-weight:700;min-width:1.4em}
+.choice.sel{border-color:var(--accent);background:var(--accent-weak)}
+.choice.ok{border-color:var(--ok);background:var(--ok-weak)}
+.choice.ng{border-color:var(--ng);background:var(--ng-weak)}
+.choice:disabled{cursor:default}
+.expl{margin-top:14px}
+.verdict{font-weight:700;font-size:18px}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--ng)}
+.palette{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.palette button{width:38px;height:34px;font:inherit;font-size:13px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.palette button.ans{background:var(--accent-weak);border-color:var(--accent)}
+.palette button.cur{outline:2px solid var(--accent);outline-offset:1px}
+.palette button.flag{border-color:var(--warn);box-shadow:inset 0 -3px 0 var(--warn)}
+.bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:80px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.score{font-size:2.4rem;font-weight:800;line-height:1.2}
+.pass{color:var(--ok)}.fail{color:var(--ng)}
+details.rv{border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:6px 0;background:var(--surface)}
+details.rv summary{cursor:pointer}
+.mark{font-weight:700}.mark.ok{color:var(--ok)}.mark.ng{color:var(--ng)}
+.navbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.note.kaisetsu{white-space:pre-wrap;line-height:1.75;font-size:15.5px}
+.note.kaisetsu b{color:var(--accent)}
+.scope{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 8px}
+.scope label{display:inline-flex;align-items:center;gap:4px}
+#statsTable td.num,#statsTable th.num{text-align:right;white-space:nowrap}
+#statsTable tr.total td{font-weight:700;border-top:2px solid var(--border)}
+#statsTable .bar{min-width:60px}
+#statsTable th.grp{text-align:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="brand">基本情報技術者 対策</span>
+  <nav><a href="受験戦略.html">受験戦略</a><a href="教科書.html">教科書</a><a href="問題演習.html"><b>問題演習</b></a><a href="過去問演習.html">過去問演習</a>
+  <button class="btn theme-toggle" id="themeBtn" type="button">表示切替</button></nav>
+</header>
+<div class="wrap">
+
+<!-- ホーム -->
+<section id="home" class="screen active">
+  <h1>問題演習</h1>
+  <p class="lead">資料フォルダの講義スライドに掲載されたIPA過去問題，令和5・6年度の科目A公開問題，平成28年秋～平成31年春の過去問題（基本情報技術者試験ドットコム掲載），資料をもとに作成したオリジナル問題を収録しています。「授業復習」を選ぶと，資料フォルダのPDF（講義スライド・資料の公開問題）に載っている問題だけを出題します。全問に「正解の理由・他の選択肢が違う理由・覚え方」の解説付きです。分野は講座の学習順（情報システム開発 → プロジェクトマネジメント → … → ストラテジ → 科目B）に並べています。解答履歴はこのブラウザだけに保存されます。</p>
+  <div class="okbox"><b>本番と同じ紙面で解くなら</b>：<a href="過去問演習.html">過去問演習（CBT形式）</a>に，IPAのサンプル問題・公開問題（令和5〜8年度）・令和元年秋の午前問題と，講義スライドの過去問題の計598問を収録しています。</div>
+  <p id="homeMsg" class="small" style="color:var(--ng)"></p>
+  <div class="modes">
+    <div class="card mode">
+      <h3>分野別演習</h3>
+      <p class="small muted">1問ごとに正誤と解説を表示します。最初はこのモードで分野を固めてください。</p>
+      <div class="scope" role="radiogroup" aria-label="出題範囲"><b class="small">範囲</b>
+        <label><input type="radio" name="practiceScope" value="all" checked> すべての問題</label>
+        <label><input type="radio" name="practiceScope" value="lesson"> 授業復習（資料PDFの問題だけ）</label></div>
+      <div class="row"><button class="btn small" type="button" data-sel="all">全選択</button><button class="btn small" type="button" data-sel="none">全解除</button><button class="btn small" type="button" data-sel="A">科目Aのみ</button><button class="btn small" type="button" data-sel="B">科目Bのみ</button><button class="btn small" type="button" data-sel="lesson">授業資料のみ</button></div>
+      <div class="catlist" id="catlist"></div>
+      <div class="row">
+        <label>出題数 <select id="practiceN"><option>10</option><option selected>20</option><option>40</option><option value="9999">全問</option></select></label>
+        <label>順序 <select id="practiceOrder"><option value="rand">ランダム</option><option value="weak">苦手優先</option><option value="seq">講座の順（収録順）</option></select></label>
+      </div>
+      <button class="btn primary" type="button" id="startPractice">開始</button>
+    </div>
+    <div class="card mode">
+      <h3>科目A 模擬試験</h3>
+      <p class="small muted">科目A分野から60問を本試験に近い分野比率で出題します。制限時間90分（1問1.5分）。解説は採点後にまとめて表示します。</p>
+      <div class="row"><label>問題数 <select id="examAN"><option value="60" selected>60問・90分</option><option value="30">30問・45分</option><option value="15">15問・23分</option></select></label></div>
+      <button class="btn primary" type="button" id="startExamA">模擬試験を開始</button>
+    </div>
+    <div class="card mode">
+      <h3>科目B 演習</h3>
+      <p class="small muted">擬似言語のアルゴリズム問題と情報セキュリティ問題です。本試験は20問・100分（1問5分）。トレース表を紙に書きながら解いてください。</p>
+      <div class="row"><label>形式 <select id="examBMode"><option value="exam">時間計測あり（1問5分）</option><option value="practice">1問ずつ解説</option></select></label></div>
+      <button class="btn primary" type="button" id="startExamB">開始</button>
+    </div>
+    <div class="card mode">
+      <h3>苦手克服</h3>
+      <p class="small muted">直近で間違えた問題，正答率の低い問題だけを出題します。</p>
+      <div class="scope" role="radiogroup" aria-label="苦手克服の範囲"><b class="small">範囲</b>
+        <label><input type="radio" name="weakScope" value="all" checked> すべての問題</label>
+        <label><input type="radio" name="weakScope" value="lesson"> 授業復習だけ</label></div>
+      <p id="weakInfo" class="small"></p>
+      <button class="btn primary" type="button" id="startWeak">苦手問題を解く</button>
+    </div>
+  </div>
+
+  <h2>学習記録</h2>
+  <div class="card">
+    <p class="small muted">「授業範囲」は資料フォルダのPDF（講義スライド・資料の公開問題）に載っている問題，「全体」は収録している全問題の記録です。</p>
+    <div class="tablewrap"><table id="statsTable"></table></div>
+    <div class="row"><button class="btn small" type="button" id="resetStats">記録をリセット</button><span class="small muted" id="storageNote"></span></div>
+  </div>
+</section>
+
+<!-- 出題 -->
+<section id="quiz" class="screen">
+  <div class="qbar">
+    <span><b id="qPos"></b> <span class="tag" id="qCat"></span> <span class="small muted" id="qSrc"></span></span>
+    <span class="row" style="margin:0"><span class="timer" id="timer"></span>
+      <button class="btn small" type="button" id="flagBtn">見直しマーク</button>
+      <button class="btn small" type="button" id="quitBtn">中断</button></span>
+  </div>
+  <div class="card">
+    <div class="qtext" id="qText"></div>
+    <pre id="qCode" hidden></pre>
+    <div class="choices" id="choices"></div>
+    <div class="expl" id="expl" hidden></div>
+  </div>
+  <div class="navbtns">
+    <button class="btn" type="button" id="prevBtn">← 前へ</button>
+    <span class="small muted">キー操作：<span class="kbd">1</span>〜<span class="kbd">4</span> 選択／<span class="kbd">Enter</span> 次へ</span>
+    <button class="btn primary" type="button" id="nextBtn">次へ →</button>
+  </div>
+  <div id="paletteWrap" hidden>
+    <h3>問題一覧</h3>
+    <div class="palette" id="palette"></div>
+    <button class="btn primary" type="button" id="finishBtn">解答を終了して採点</button>
+  </div>
+</section>
+
+<!-- 結果 -->
+<section id="result" class="screen">
+  <h1>結果</h1>
+  <div class="card">
+    <div class="score" id="rScore"></div>
+    <p id="rMsg"></p>
+    <div class="tablewrap"><table id="rCatTable"></table></div>
+    <div class="row"><button class="btn primary" type="button" id="retryWrong">間違えた問題をもう一度</button><button class="btn" type="button" id="toHome">ホームへ戻る</button></div>
+  </div>
+  <h2>問題ごとの振り返り</h2>
+  <div id="rList"></div>
+</section>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(() => {
+const L = "アイウエ";
+const A_CATS = Object.keys(CATS).filter(k => !k.startsWith("b"));
+const B_CATS = ["bprog","bsec"];
+// 本試験の科目Aの分野構成（目安）に合わせた60問中の出題数
+const EXAM_A_WEIGHT = {kiso:6, algo:5, comp:10, db:5, nw:5, sec:8, dev:5, pm:3, sm:3, audit:2, strat:6, law:2};
+
+// ---- 問題ID（問題文から生成） ----
+function hash(s){let h=2166136261;for(const ch of s){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+QUESTIONS.forEach(q => { q.id = hash(q.cat + q.q + (q.code||"")); });
+
+// ---- 保存（失敗しても動くように） ----
+const KEY = "fe-quiz-v1";
+let store = {stats:{}};
+let storageOk = true;
+try { const raw = localStorage.getItem(KEY); if (raw) store = JSON.parse(raw) || store; if(!store.stats) store.stats = {}; }
+catch(e){ storageOk = false; }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){ storageOk = false; } }
+function record(q, ok){
+  const s = store.stats[q.id] || {n:0, ok:0, last:null};
+  s.n++; if (ok) s.ok++; s.last = ok ? 1 : 0; store.stats[q.id] = s; save();
+}
+
+// ---- テーマ ----
+const themeBtn = document.getElementById("themeBtn");
+try { const t = localStorage.getItem("fe-theme"); if (t) document.documentElement.dataset.theme = t; } catch(e){}
+themeBtn.onclick = () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const nx = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = nx;
+  try { localStorage.setItem("fe-theme", nx); } catch(e){}
+};
+
+// ---- 共通 ----
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id)); window.scrollTo(0,0); }
+// 授業復習：資料フォルダのPDF（講義スライド slide・公開問題 kokai）に載っている問題
+const isLesson = q => q.from === "slide" || q.from === "kokai";
+const radioVal = name => (document.querySelector(`input[name="${name}"]:checked`) || {}).value || "all";
+const inScope = (q, scope) => scope !== "lesson" || isLesson(q);
+const isWeak = q => { const s = store.stats[q.id]; return s && (s.last === 0 || s.ok / s.n < 0.6); };
+function weakScore(q){ const s = store.stats[q.id]; if (!s) return 0.5; return (s.ok / s.n) - (s.last === 0 ? 0.5 : 0); }
+
+// ---- ホーム ----
+function renderCats(){
+  const box = $("catlist"), scope = radioVal("practiceScope");
+  const prev = {}; box.querySelectorAll("input").forEach(i => prev[i.value] = i.checked);
+  box.innerHTML = "";
+  Object.keys(CATS).forEach(k => {
+    const n = QUESTIONS.filter(q => q.cat === k && inScope(q, scope)).length;
+    const chk = k in prev ? prev[k] : !k.startsWith("b");
+    box.insertAdjacentHTML("beforeend", `<label${n?"":' class="muted"'}><input type="checkbox" value="${k}" ${chk?"checked":""}${n?"":" disabled"}> ${CATS[k]} <span class="muted small">(${n})</span></label>`);
+  });
+}
+document.querySelectorAll('input[name="practiceScope"]').forEach(r => r.onchange = () => { savePref("practiceScope"); renderCats(); });
+document.querySelectorAll('input[name="weakScope"]').forEach(r => r.onchange = () => { savePref("weakScope"); renderStats(); });
+function savePref(name){ store.prefs = store.prefs || {}; store.prefs[name] = radioVal(name); save(); }
+function loadPrefs(){
+  const p = store.prefs || {};
+  ["practiceScope","weakScope"].forEach(n => { if (p[n]) { const r = document.querySelector(`input[name="${n}"][value="${p[n]}"]`); if (r) r.checked = true; } });
+}
+document.querySelectorAll("[data-sel]").forEach(b => b.onclick = () => {
+  const m = b.dataset.sel;
+  if (m === "lesson") {
+    // 範囲を授業復習にして，授業資料の問題がある分野をすべて選択
+    document.querySelector('input[name="practiceScope"][value="lesson"]').checked = true;
+    savePref("practiceScope"); renderCats();
+    $("catlist").querySelectorAll("input").forEach(i => { i.checked = !i.disabled; });
+    return;
+  }
+  $("catlist").querySelectorAll("input").forEach(i => {
+    if (i.disabled) return;
+    i.checked = m === "all" ? true : m === "none" ? false : m === "A" ? !i.value.startsWith("b") : i.value.startsWith("b");
+  });
+});
+function sumStats(qs){
+  let tried = 0, n = 0, ok = 0;
+  qs.forEach(q => { const s = store.stats[q.id]; if (s) { tried++; n += s.n; ok += s.ok; } });
+  return {tried, total: qs.length, rate: n ? Math.round(ok / n * 100) : null};
+}
+function statCells(r){
+  if (!r.total) return `<td class="num muted">—</td><td class="num muted">—</td><td></td>`;
+  const bar = `<div class="bar"><i style="width:${r.rate||0}%;${r.rate!==null&&r.rate<60?"background:var(--ng)":""}"></i></div>`;
+  return `<td class="num">${r.tried} / ${r.total}</td><td class="num">${r.rate===null?"—":r.rate+"%"}</td><td>${bar}</td>`;
+}
+function renderStats(){
+  const row = (label, qs, cls) => `<tr${cls?` class="${cls}"`:""}><td>${label}</td>${statCells(sumStats(qs.filter(isLesson)))}${statCells(sumStats(qs))}</tr>`;
+  const rows = Object.keys(CATS).map(k => row(CATS[k], QUESTIONS.filter(q => q.cat === k)));
+  rows.push(row("合計", QUESTIONS, "total"));
+  $("statsTable").innerHTML = `<tr><th rowspan="2">分野</th><th colspan="3" class="grp">授業範囲</th><th colspan="3" class="grp">全体</th></tr>`
+    + `<tr><th class="num">解いた問題</th><th class="num">正答率</th><th>　</th><th class="num">解いた問題</th><th class="num">正答率</th><th>　</th></tr>` + rows.join("");
+  const wScope = radioVal("weakScope");
+  const weak = QUESTIONS.filter(q => isWeak(q) && inScope(q, wScope));
+  $("weakInfo").textContent = weak.length ? `対象：${weak.length}問` : (wScope === "lesson" ? "授業復習の範囲には，まだ対象の問題はありません。" : "まだ対象の問題はありません。");
+  $("startWeak").disabled = !weak.length;
+  $("storageNote").textContent = storageOk ? "" : "※このブラウザでは記録を保存できません（プライベートモードなど）。";
+}
+$("resetStats").onclick = () => { store.stats = {}; save(); renderStats(); };
+
+// ---- セッション ----
+let S = null; // {list, idx, mode:'practice'|'exam', answers:[], shown:[], flags:[], order:[], deadline, timerId, title}
+function start(list, mode, minutes, title){
+  if (!list.length) { $("homeMsg").textContent = "該当する問題がありません。分野を選択してください。"; return; }
+  $("homeMsg").textContent = "";
+  S = { list, idx:0, mode, title, answers: list.map(()=>null), shown: list.map(()=>false), flags: list.map(()=>false),
+        order: list.map(() => shuffle([0,1,2,3])), deadline: minutes ? Date.now() + minutes*60000 : null, timerId:null };
+  $("paletteWrap").hidden = mode !== "exam";
+  if (S.deadline) { S.timerId = setInterval(tick, 1000); tick(); } else $("timer").textContent = "";
+  show("quiz"); renderQ();
+}
+function tick(){
+  const left = Math.max(0, S.deadline - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor(left/1000)%60;
+  $("timer").textContent = `残り ${m}:${String(s).padStart(2,"0")}`;
+  $("timer").classList.toggle("low", left < 5*60000);
+  if (left <= 0) finish();
+}
+function renderQ(){
+  const q = S.list[S.idx], ord = S.order[S.idx];
+  $("qPos").textContent = `${S.idx+1} / ${S.list.length}`;
+  $("qCat").textContent = CATS[q.cat];
+  $("qSrc").textContent = q.s + (q.pdf ? `／資料：${q.pdf.replace(/\.pdf$/,"")}` : "");
+  $("qText").textContent = q.q;
+  $("qCode").hidden = !q.code; $("qCode").textContent = q.code || "";
+  const box = $("choices"); box.innerHTML = "";
+  ord.forEach((orig, pos) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "choice";
+    b.innerHTML = `<span class="lb">${L[pos]}</span><span>${esc(q.c[orig])}</span>`;
+    b.onclick = () => choose(pos);
+    box.appendChild(b);
+  });
+  $("flagBtn").textContent = S.flags[S.idx] ? "見直しマーク解除" : "見直しマーク";
+  $("prevBtn").disabled = S.idx === 0;
+  $("nextBtn").textContent = S.idx === S.list.length - 1 ? (S.mode === "exam" ? "採点へ" : "結果へ") : "次へ →";
+  paintChoices();
+  if (S.mode === "exam") renderPalette();
+}
+function correctPos(i){ return S.order[i].indexOf(L.indexOf(S.list[i].a)); }
+function paintChoices(){
+  const i = S.idx, btns = $("choices").children, ans = S.answers[i], cp = correctPos(i);
+  [...btns].forEach((b, pos) => {
+    b.className = "choice";
+    if (S.mode === "practice" && S.shown[i]) { b.disabled = true; if (pos === cp) b.classList.add("ok"); else if (pos === ans) b.classList.add("ng"); }
+    else if (pos === ans) b.classList.add("sel");
+  });
+  const ex = $("expl");
+  if (S.mode === "practice" && S.shown[i]) {
+    const q = S.list[i], ok = ans === cp;
+    ex.hidden = false;
+    ex.innerHTML = `<div class="verdict ${ok?"ok":"ng"}">${ok?"正解":"不正解"}　<span class="small muted">正解：${L[cp]}</span></div>`
+      + `<div class="note kaisetsu">${fmtExpl(q.e, S.order[i])}</div>`;
+  } else ex.hidden = true;
+}
+// 解説中の「ア＝…」等の記号を，シャッフル後の表示順に合わせて置き換える
+function remapExpl(text, ord){
+  return text.replace(/(?<![ァ-ヶー])([アイウエ])(?=[=＝：:）)はがのでも、,]|$)/gm, (m, ch) => L[ord.indexOf(L.indexOf(ch))]);
+}
+// 解説の表示用：記号の置き換え＋【見出し】を太字に
+function fmtExpl(text, ord){
+  return esc(remapExpl(text, ord)).replace(/【([^】]+)】/g, "<b>【$1】</b>");
+}
+function choose(pos){
+  const i = S.idx;
+  if (S.mode === "practice") {
+    if (S.shown[i]) return;
+    S.answers[i] = pos; S.shown[i] = true;
+    record(S.list[i], pos === correctPos(i));
+  } else {
+    S.answers[i] = pos;
+  }
+  paintChoices(); if (S.mode === "exam") renderPalette();
+}
+function renderPalette(){
+  $("palette").innerHTML = S.list.map((_, i) =>
+    `<button type="button" data-i="${i}" class="${S.answers[i]!==null?"ans":""} ${i===S.idx?"cur":""} ${S.flags[i]?"flag":""}">${i+1}</button>`).join("");
+  $("palette").querySelectorAll("button").forEach(b => b.onclick = () => { S.idx = +b.dataset.i; renderQ(); });
+}
+$("prevBtn").onclick = () => { if (S.idx > 0) { S.idx--; renderQ(); } };
+$("nextBtn").onclick = next;
+function next(){
+  if (S.idx < S.list.length - 1) { S.idx++; renderQ(); }
+  else if (S.mode === "exam") {
+    const un = S.answers.filter(a => a === null).length;
+    if (!un || confirmLite(`未解答が ${un} 問あります。採点しますか？`)) finish();
+  } else finish();
+}
+// alert/confirm を使わない簡易確認（2回押しで確定）
+let pendingConfirm = 0;
+function confirmLite(msg){
+  if (Date.now() - pendingConfirm < 4000) { pendingConfirm = 0; return true; }
+  pendingConfirm = Date.now();
+  $("nextBtn").textContent = "もう一度押すと採点";
+  $("finishBtn").textContent = msg + "（もう一度押すと採点）";
+  return false;
+}
+$("finishBtn").onclick = () => {
+  const un = S.answers.filter(a => a === null).length;
+  if (!un || confirmLite(`未解答 ${un} 問`)) finish();
+};
+$("flagBtn").onclick = () => { S.flags[S.idx] = !S.flags[S.idx]; renderQ(); };
+$("quitBtn").onclick = () => { if (S.timerId) clearInterval(S.timerId); S = null; renderStats(); show("home"); };
+document.addEventListener("keydown", e => {
+  if (!S || !$("quiz").classList.contains("active")) return;
+  if (["1","2","3","4"].includes(e.key)) choose(+e.key - 1);
+  else if (e.key === "Enter") { e.preventDefault(); next(); }
+  else if (e.key === "ArrowLeft") $("prevBtn").click();
+  else if (e.key === "ArrowRight") $("nextBtn").click();
+});
+
+function finish(){
+  if (!S) return;
+  if (S.timerId) clearInterval(S.timerId);
+  $("finishBtn").textContent = "解答を終了して採点";
+  const res = S.list.map((q, i) => ({q, ans:S.answers[i], cp:correctPos(i), ord:S.order[i]}));
+  if (S.mode === "exam") res.forEach(r => { if (r.ans !== null) record(r.q, r.ans === r.cp); else record(r.q, false); });
+  const okN = res.filter(r => r.ans === r.cp).length, rate = Math.round(okN / res.length * 100);
+  $("rScore").innerHTML = `<span class="${rate>=60?"pass":"fail"}">${rate}%</span> <span class="small muted">${okN} / ${res.length} 問正解</span>`;
+  $("rMsg").textContent = rate >= 70 ? "合格圏です。本番は70％以上を安定して取れるよう，間違えた問題を復習しましょう。"
+    : rate >= 60 ? "合格ライン（600点）付近です。IRT方式では問題ごとに配点が異なるので，余裕を持って70％を目標にしてください。"
+    : "合格ラインに届いていません。教科書の該当分野を読み直してから，分野別演習で解き直してください。";
+  const by = {};
+  res.forEach(r => { const k = r.q.cat; by[k] = by[k] || {n:0, ok:0}; by[k].n++; if (r.ans === r.cp) by[k].ok++; });
+  $("rCatTable").innerHTML = "<tr><th>分野</th><th>正解</th><th>正答率</th></tr>" +
+    Object.keys(by).map(k => `<tr><td>${CATS[k]}</td><td>${by[k].ok} / ${by[k].n}</td><td>${Math.round(by[k].ok/by[k].n*100)}%</td></tr>`).join("");
+  $("rList").innerHTML = res.map((r, i) => {
+    const ok = r.ans === r.cp;
+    const chs = r.ord.map((o, pos) => `<li${pos===r.cp?' style="font-weight:700"':""}>${L[pos]}　${esc(r.q.c[o])}${pos===r.cp?"　← 正解":""}${pos===r.ans&&!ok?"　← あなたの解答":""}</li>`).join("");
+    return `<details class="rv"${ok?"":" open"}><summary><span class="mark ${ok?"ok":"ng"}">${ok?"○":"×"}</span> 問${i+1}　<span class="tag">${CATS[r.q.cat]}</span> ${esc(r.q.q.slice(0,60))}${r.q.q.length>60?"…":""}</summary>
+      <p style="white-space:pre-wrap">${esc(r.q.q)}</p>${r.q.code?`<pre>${esc(r.q.code)}</pre>`:""}
+      <ul style="list-style:none;padding-left:0">${chs}</ul><div class="note kaisetsu">${fmtExpl(r.q.e, r.ord)}</div><p class="small muted">出典：${esc(r.q.s)}${r.q.pdf?`／資料：${esc(r.q.pdf)}`:""}</p></details>`;
+  }).join("");
+  const wrong = res.filter(r => r.ans !== r.cp).map(r => r.q);
+  $("retryWrong").disabled = !wrong.length;
+  $("retryWrong").onclick = () => start(shuffle(wrong), "practice", 0, "復習");
+  S = null; show("result");
+}
+$("toHome").onclick = () => { renderStats(); show("home"); };
+
+// ---- 開始ボタン ----
+$("startPractice").onclick = () => {
+  const cats = [...$("catlist").querySelectorAll("input:checked")].map(i => i.value);
+  const scope = radioVal("practiceScope");
+  let list = QUESTIONS.filter(q => cats.includes(q.cat) && inScope(q, scope));
+  const ord = $("practiceOrder").value;
+  if (ord === "rand") list = shuffle(list);
+  else if (ord === "weak") list = shuffle(list).sort((a, b) => weakScore(a) - weakScore(b));
+  start(list.slice(0, +$("practiceN").value), "practice", 0, scope === "lesson" ? "授業復習" : "分野別演習");
+};
+$("startExamA").onclick = () => {
+  const n = +$("examAN").value, f = n / 60;
+  let list = [];
+  A_CATS.forEach(k => { list = list.concat(shuffle(QUESTIONS.filter(q => q.cat === k)).slice(0, Math.max(1, Math.round(EXAM_A_WEIGHT[k] * f)))); });
+  if (list.length > n) list = shuffle(list).slice(0, n);
+  if (list.length < n) { const rest = shuffle(QUESTIONS.filter(q => A_CATS.includes(q.cat) && !list.includes(q))); list = list.concat(rest.slice(0, n - list.length)); }
+  start(shuffle(list), "exam", Math.round(n * 1.5), "科目A模擬");
+};
+$("startExamB").onclick = () => {
+  const prog = shuffle(QUESTIONS.filter(q => q.cat === "bprog")).slice(0, 16);
+  const sec = shuffle(QUESTIONS.filter(q => q.cat === "bsec")).slice(0, 4);
+  const list = prog.concat(sec);
+  const mode = $("examBMode").value;
+  start(list, mode, mode === "exam" ? list.length * 5 : 0, "科目B演習");
+};
+$("startWeak").onclick = () => {
+  const scope = radioVal("weakScope");
+  const list = QUESTIONS.filter(q => isWeak(q) && inScope(q, scope));
+  start(shuffle(list), "practice", 0, scope === "lesson" ? "苦手克服（授業復習）" : "苦手克服");
+};
+
+loadPrefs(); renderCats(); renderStats();
+})();
+</script>
+</body>
+</html>

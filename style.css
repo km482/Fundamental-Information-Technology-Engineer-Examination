@@ -1,0 +1,65 @@
+:root{
+  --bg:#f7f6f2; --surface:#ffffff; --surface2:#f0eee8; --text:#1f2328; --muted:#5d636b;
+  --border:#dcd9d0; --accent:#2b5fd9; --accent-weak:#e6edfc; --ok:#1a7f4b; --ok-weak:#e3f4ea;
+  --ng:#c23b3b; --ng-weak:#fbe7e7; --warn:#a86a00; --warn-weak:#fdf1d8;
+  --code-bg:#f3f1ea; --shadow:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --surface:#1f2227; --surface2:#262a30; --text:#e7e9ec; --muted:#a2a8b1;
+    --border:#353a42; --accent:#7aa2ff; --accent-weak:#24304a; --ok:#58c48b; --ok-weak:#1d3328;
+    --ng:#ff7b7b; --ng-weak:#3a2224; --warn:#e3b04b; --warn-weak:#3a3020; --code-bg:#262a30;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --surface:#1f2227; --surface2:#262a30; --text:#e7e9ec; --muted:#a2a8b1;
+  --border:#353a42; --accent:#7aa2ff; --accent-weak:#24304a; --ok:#58c48b; --ok-weak:#1d3328;
+  --ng:#ff7b7b; --ng-weak:#3a2224; --warn:#e3b04b; --warn-weak:#3a3020; --code-bg:#262a30;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;line-height:1.75;font-size:16px}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 80px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface);position:sticky;top:0;z-index:10}
+header.top .brand{font-weight:700}
+header.top nav{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+header.top nav a{text-decoration:none}
+h1{font-size:1.7rem;line-height:1.35;margin:.4em 0 .3em}
+h2{font-size:1.3rem;margin:2em 0 .6em;padding-bottom:.25em;border-bottom:2px solid var(--border)}
+h3{font-size:1.08rem;margin:1.5em 0 .4em}
+p{margin:.5em 0}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.note{border-left:4px solid var(--accent);background:var(--accent-weak);padding:10px 14px;border-radius:6px;margin:12px 0}
+.warn{border-left:4px solid var(--warn);background:var(--warn-weak);padding:10px 14px;border-radius:6px;margin:12px 0}
+.okbox{border-left:4px solid var(--ok);background:var(--ok-weak);padding:10px 14px;border-radius:6px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}
+th,td{border:1px solid var(--border);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2)}
+.tablewrap{overflow-x:auto}
+code,pre{font-family:"BIZ UDGothic","Consolas","Menlo",monospace}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:var(--code-bg);padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:14.5px;line-height:1.6;white-space:pre}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.btn{display:inline-block;font:inherit;font-size:15px;padding:9px 16px;border-radius:8px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+:root[data-theme="dark"] .btn.primary{color:#0d1117}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0d1117}}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+ul,ol{padding-left:1.4em}
+li{margin:.2em 0}
+.toc{columns:2 220px;font-size:15px}
+.toc a{text-decoration:none}
+.kbd{font-family:monospace;border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
+.theme-toggle{font-size:13px;padding:4px 10px}
+@media print{header.top{display:none}.card{box-shadow:none}body{background:#fff}}

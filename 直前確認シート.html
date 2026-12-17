@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基本情報技術者試験 直前確認シート（コスパ重視）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+    }
+    header p {
+      margin: 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .toolbar button {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .toolbar button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .nav a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 6px;
+    }
+    h3 {
+      margin: 14px 0 6px;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+    ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .formula {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      margin: 6px 0 10px;
+      overflow-x: auto;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    .tip {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin: 10px 0;
+    }
+    .mask {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    body.quiz-mode .mask:not(.revealed) {
+      background: #1e293b;
+      color: transparent;
+      user-select: none;
+    }
+    body.quiz-mode .mask:not(.revealed)::after {
+      content: "？";
+      color: #94a3b8;
+      margin-left: -0.5em;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 20px;
+      padding-bottom: 24px;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .nav { display: none; }
+      section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>基本情報技術者試験 直前確認シート（コスパ重視）</h1>
+      <p>試験当日の朝にサッと見返すための公式・定番知識まとめ（青字は暗記モードで隠せます）</p>
+    </header>
+
+    <div class="toolbar">
+      <button id="toggleQuiz">暗記モード：OFF</button>
+      <button id="revealAll">すべて表示</button>
+      <button onclick="window.print()">印刷 / PDF保存</button>
+    </div>
+
+    <nav class="nav">
+      <a href="#calc">1. 計算・基数・稼働率</a>
+      <a href="#net">2. ネットワーク</a>
+      <a href="#db">3. データベース</a>
+      <a href="#sec">4. セキュリティ</a>
+      <a href="#mgmt">5. 財務・マネジメント</a>
+      <a href="#algo">6. 科目B 直前注意</a>
+    </nav>
+
+    <!-- 1. 計算・基数・稼働率 -->
+    <section id="calc">
+      <h2>1. 計算・基数・論理演算・稼働率</h2>
+
+      <h3>基数変換・2の補数</h3>
+      <ul>
+        <li><strong>2の補数（負の数の表現）</strong>：<span class="mask">全ビット反転して +1</span>（例：<code>0011</code>(3) → <code>1100</code> + 1 = <code>1101</code>(-3)）</li>
+        <li><strong>16進数の基準</strong>：<code>A=10, B=11, C=12, D=13, E=14, F=15</code>（2進数4桁＝16進数1桁）</li>
+        <li><strong>シフト演算</strong>：左に <em>n</em> ビットで <span class="mask">2<sup>n</sup> 倍</span>、右に <em>n</em> ビットで <span class="mask">1/2<sup>n</sup> 倍</span>。算術シフトは符号ビット（最上位）を保持する。</li>
+      </ul>
+
+      <h3>ビットマスク（論理演算）</h3>
+      <table>
+        <thead>
+          <tr><th>演算</th><th>用途</th><th>覚え方</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>AND（論理積）</strong></td><td>特定ビットの<span class="mask">抽出・0クリア</span></td><td>1とANDでそのまま、0とANDで0</td></tr>
+          <tr><td><strong>OR（論理和）</strong></td><td>特定ビットを<span class="mask">1にする</span></td><td>1とORで必ず1</td></tr>
+          <tr><td><strong>XOR（排他的論理和）</strong></td><td>特定ビットの<span class="mask">反転</span>・一致判定</td><td>1とXORで反転、同じ値同士は0</td></tr>
+        </tbody>
+      </table>
+
+      <h3>稼働率・信頼性</h3>
+      <div class="formula">
+        稼働率 = MTBF / (MTBF + MTTR)<br />
+        直列システムの稼働率 = A × B<br />
+        並列システムの稼働率 = 1 - (1 - A)(1 - B)
+      </div>
+      <ul>
+        <li><strong>MTBF</strong>（平均故障間隔）：長いほど良い ／ <strong>MTTR</strong>（平均修復時間）：短いほど良い</li>
+      </ul>
+    </section>
+
+    <!-- 2. ネットワーク -->
+    <section id="net">
+      <h2>2. ネットワーク（サブネット・ポート番号）</h2>
+
+      <h3>サブネットマスク早見表（IPv4）</h3>
+      <table>
+        <thead>
+          <tr><th>プレフィックス</th><th>第4オクテット</th><th>ホスト部ビット</th><th>割当可能ホスト数（2<sup>n</sup> - 2）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>/24</td><td>255.255.255.0</td><td>8</td><td><span class="mask">254</span></td></tr>
+          <tr><td>/25</td><td>255.255.255.128</td><td>7</td><td><span class="mask">126</span></td></tr>
+          <tr><td>/26</td><td>255.255.255.192</td><td>6</td><td><span class="mask">62</span></td></tr>
+          <tr><td>/27</td><td>255.255.255.224</td><td>5</td><td><span class="mask">30</span></td></tr>
+          <tr><td>/28</td><td>255.255.255.240</td><td>4</td><td><span class="mask">14</span></td></tr>
+          <tr><td>/29</td><td>255.255.255.248</td><td>3</td><td><span class="mask">6</span></td></tr>
+          <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td><span class="mask">2</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        ※ ネットワークアドレス（ホスト部全0）とブロードキャストアドレス（ホスト部全1）の<strong>2つを引く</strong>のを忘れない！
+      </div>
+
+      <h3>代表的なポート番号</h3>
+      <table>
+        <thead>
+          <tr><th>プロトコル</th><th>ポート番号</th><th>役割</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FTP</td><td><span class="mask">20 / 21</span></td><td>ファイル転送（20:データ、21:制御）</td></tr>
+          <tr><td>SSH</td><td><span class="mask">22</span></td><td>暗号化リモートログイン</td></tr>
+          <tr><td>SMTP</td><td><span class="mask">25</span></td><td>メール送信</td></tr>
+          <tr><td>DNS</td><td><span class="mask">53</span></td><td>ドメイン名とIPの変換（主にUDP）</td></tr>
+          <tr><td>HTTP / HTTPS</td><td><span class="mask">80 / 443</span></td><td>Web閲覧（443はTLS暗号化）</td></tr>
+          <tr><td>POP3 / IMAP</td><td><span class="mask">110 / 143</span></td><td>メール受信</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3. データベース -->
+    <section id="db">
+      <h2>3. データベース（正規化・SQL・ACID）</h2>
+
+      <h3>正規化のステップ</h3>
+      <ul>
+        <li><strong>第1正規形</strong>：<span class="mask">繰り返し項目（複数値）を排除</span>し、1セル1値にする。</li>
+        <li><strong>第2正規形</strong>：<span class="mask">部分関数従属を排除</span>（複合主キーの一部だけで決まる列を別表へ）。</li>
+        <li><strong>第3正規形</strong>：<span class="mask">推移的関数従属を排除</span>（主キー以外の列から別の列が決まる関係を別表へ）。</li>
+      </ul>
+
+      <h3>SQLの実行順序と頻出ポイント</h3>
+      <div class="formula">
+        FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+      </div>
+      <ul>
+        <li><strong>WHERE と HAVING の違い</strong>：<code>WHERE</code> はグループ化<strong>前</strong>の行を絞る、<code>HAVING</code> は <code>GROUP BY</code> <strong>後</strong>の集計結果（<code>COUNT</code>, <code>AVG</code> 等）を絞る。</li>
+        <li><strong>NULLの比較</strong>：<code>= NULL</code> は不可。<span class="mask">IS NULL / IS NOT NULL</span> を使う。</li>
+        <li><strong>外部結合（LEFT OUTER JOIN）</strong>：左表の行はすべて残し、右表に一致がなければ <code>NULL</code> で埋める。</li>
+      </ul>
+
+      <h3>トランザクションのACID特性</h3>
+      <ul>
+        <li><strong>A（原子性 / Atomicity）</strong>：All or Nothing（全部成功か全部ロールバック）</li>
+        <li><strong>C（一貫性 / Consistency）</strong>：整合性制約を破らない</li>
+        <li><strong>I（独立性 / Isolation）</strong>：同時実行しても互いに干渉しない（排他制御・ロック）</li>
+        <li><strong>D（耐久性 / Durability）</strong>：コミット後は障害が起きても結果を保持（ログによるロールフォワード）</li>
+      </ul>
+    </section>
+
+    <!-- 4. セキュリティ -->
+    <section id="sec">
+      <h2>4. セキュリティ（科目A・B 最重要）</h2>
+
+      <h3>公開鍵暗号 vs デジタル署名（鍵の使い分け）</h3>
+      <table>
+        <thead>
+          <tr><th>方式</th><th>目的</th><th>送信者が使う鍵</th><th>受信者が使う鍵</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>公開鍵暗号</strong></td>
+            <td><span class="mask">機密性</span>（盗聴防止）</td>
+            <td><span class="mask">受信者の公開鍵</span>（暗号化）</td>
+            <td><span class="mask">受信者の秘密鍵</span>（復号）</td>
+          </tr>
+          <tr>
+            <td><strong>デジタル署名</strong></td>
+            <td><span class="mask">真正性・完全性・否認防止</span></td>
+            <td><span class="mask">送信者の秘密鍵</span>（署名作成）</td>
+            <td><span class="mask">送信者の公開鍵</span>（署名検証）</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tip">
+        <strong>覚え方</strong>：暗号化は「<strong>相手</strong>の公開鍵でロック」、署名は「<strong>自分</strong>の秘密鍵でハンコ」！
+      </div>
+
+      <h3>代表的な攻撃と対策</h3>
+      <table>
+        <thead>
+          <tr><th>攻撃手法</th><th>概要</th><th>代表的な対策</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>SQLインジェクション</strong></td>
+            <td>入力欄にSQL文を混入しDBを不正操作</td>
+            <td><span class="mask">プレースホルダ（バインド機構）</span></td>
+          </tr>
+          <tr>
+            <td><strong>XSS（クロスサイトスクリプティング）</strong></td>
+            <td>Webページに悪意あるスクリプトを埋め込む</td>
+            <td><span class="mask">HTMLエスケープ（サニタイジング）</span></td>
+          </tr>
+          <tr>
+            <td><strong>CSRF（クロスサイトリクエストフォージェリ）</strong></td>
+            <td>ログイン済み利用者に意図しないリクエストを送らせる</td>
+            <td><span class="mask">秘密のトークン検証</span>・再認証</td>
+          </tr>
+          <tr>
+            <td><strong>ディレクトリトラバーサル</strong></td>
+            <td><code>../</code> 等で想定外のファイルへアクセス</td>
+            <td>パス名を直接指定させない・権限設定</td>
+          </tr>
+          <tr>
+            <td><strong>セッションハイジャック</strong></td>
+            <td>セッションIDを盗みなりすます</td>
+            <td>セッションIDの推測困難化・ログイン後再生成・<code>HttpOnly</code> / <code>Secure</code> 属性</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>情報セキュリティの3要素（CIA）</h3>
+      <ul>
+        <li><strong>機密性（C）</strong>：許可された人だけアクセス可（暗号化・アクセス制御）</li>
+        <li><strong>完全性（I）</strong>：改ざんされていない（ハッシュ・デジタル署名）</li>
+        <li><strong>可用性（A）</strong>：必要なときに使える（冗長化・バックアップ・DDoS対策）</li>
+      </ul>
+    </section>
+
+    <!-- 5. 財務・マネジメント -->
+    <section id="mgmt">
+      <h2>5. 財務・マネジメントの定番公式</h2>
+      <div class="formula">
+        変動費率 = 変動費 / 売上高<br />
+        損益分岐点売上高 = 固定費 / (1 - 変動費率)<br />
+        ROE（自己資本利益率） = 当期純利益 / 自己資本 × 100<br />
+        流動比率 = 流動資産 / 流動負債 × 100（高いほど短期の支払能力が高い）
+      </div>
+      <ul>
+        <li><strong>アローダイアグラム</strong>：クリティカルパスは開始から終了まで<span class="mask">所要日数が最長の経路</span>（余裕時間＝0）。</li>
+      </ul>
+    </section>
+
+    <!-- 6. 科目B 直前注意 -->
+    <section id="algo">
+      <h2>6. 科目B（アルゴリズム・セキュリティ）直前チェック</h2>
+      <div class="callout">
+        <strong>本番で絶対に確認する3点</strong>
+        <ul>
+          <li>配列の添字は <strong>1始まりか、0始まりか</strong>？（問題文の先頭を必ず確認）</li>
+          <li>ループ条件の境界は <strong><code>&lt;</code> か <code>≦</code> か</strong>？</li>
+          <li><strong>メモ用紙にトレース表を書く</strong>（変数名・インデックス・値を1ステップずつ追う）</li>
+        </ul>
+      </div>
+      <ul>
+        <li><strong>スタック</strong>：<span class="mask">LIFO</span>（後入れ先出し：<code>push</code> / <code>pop</code>）</li>
+        <li><strong>キュー</strong>：<span class="mask">FIFO</span>（先入れ先出し：<code>enqueue</code> / <code>dequeue</code>）</li>
+        <li><strong>二分探索</strong>：前提は<span class="mask">ソート済み</span>であること。計算量は <code>O(log n)</code>。</li>
+        <li><strong>科目Bの配分目安</strong>：全20問 / 100分（1問5分）。セキュリティ4問（問17〜20）を確実に得点源にする。</li>
+      </ul>
+    </section>
+
+    <footer>
+      基本情報技術者試験 直前確認シート — 落ち着いて1問ずつ！応援しています。
+    </footer>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleQuiz');
+    const revealBtn = document.getElementById('revealAll');
+    const masks = document.querySelectorAll('.mask');
+
+    toggleBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('quiz-mode');
+      toggleBtn.classList.toggle('active', active);
+      toggleBtn.textContent = active ? '暗記モード：ON（青枠をタップで表示）' : '暗記モード：OFF';
+      if (active) {
+        masks.forEach(m => m.classList.remove('revealed'));
+      }
+    });
+
+    revealBtn.addEventListener('click', () => {
+      masks.forEach(m => m.classList.add('revealed'));
+    });
+
+    masks.forEach(m => {
+      m.addEventListener('click', () => {
+        if (document.body.classList.contains('quiz-mode')) {
+          m.classList.toggle('revealed');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
