@@ -14,6 +14,8 @@
       --border: #e2e8f0;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
     }
     * { box-sizing: border-box; }
     body {
@@ -64,6 +66,13 @@
       border-color: var(--accent);
       transform: translateY(-1px);
     }
+    .card.top-pick {
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+    }
+    .card.top-pick .title {
+      color: var(--gold);
+    }
     .card.featured {
       border: 2px solid var(--accent);
       background: var(--accent-soft);
@@ -94,9 +103,14 @@
     </header>
 
     <div class="grid">
+      <a class="card top-pick" href="./直前抜粋.html">
+        <div class="title">★ 試験直前・厳選抜粋（移動中＆開始15分前用）</div>
+        <div class="desc">受験戦略・教科書から抜粋：時間配分・公式20選・擬似言語6パターン・科目Bセキュリティ鉄則・チェックリスト</div>
+      </a>
+
       <a class="card featured" href="./直前確認シート.html">
         <div class="title">直前確認シート（コスパ重視・暗記モード付き）</div>
-        <div class="desc">試験当日の朝に見返す公式・サブネット・SQL・セキュリティまとめ</div>
+        <div class="desc">サブネット早見表・ポート番号・正規化/ACID・公開鍵暗号 vs デジタル署名・攻撃と対策</div>
       </a>
 
       <a class="card" href="./問題演習.html">

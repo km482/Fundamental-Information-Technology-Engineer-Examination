@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>試験直前・厳選抜粋（基本情報技術者）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 12px 12px 48px;
+      font-size: 14.5px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+      color: #fff;
+      padding: 18px 18px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.25rem; }
+    header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0;
+      z-index: 10;
+    }
+    .chips a, .chips button {
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .chips button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 5px;
+    }
+    h3 { margin: 12px 0 6px; font-size: 0.94rem; }
+    ul, ol { margin: 6px 0 8px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      margin: 6px 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 700; white-space: nowrap; }
+    .box-warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin: 8px 0;
+    }
+    .box-danger {
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin: 8px 0;
+    }
+    .box-ok {
+      background: var(--ok-bg);
+      border-left: 4px solid var(--ok);
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      margin: 8px 0;
+    }
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #fcfdff;
+    }
+    .mini-card b { display: block; margin-bottom: 4px; color: var(--accent); }
+    pre {
+      margin: 6px 0;
+      padding: 8px 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+    }
+    .mask {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.quiz-mode .mask:not(.revealed) {
+      background: #1e293b;
+      color: transparent;
+      user-select: none;
+    }
+    .check-list { list-style: none; padding-left: 0; }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .check-list input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--accent);
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="./index.html">← ポータルへ戻る</a>
+      <a href="./問題演習.html">問題演習へ →</a>
+    </div>
+
+    <header>
+      <h1>試験直前・厳選抜粋（移動中＆開始15分前用）</h1>
+      <p>受験戦略・教科書から「本番直前に絶対見返したい項目」だけを1ページに凝縮しました</p>
+    </header>
+
+    <div class="chips">
+      <a href="#plan">時間配分</a>
+      <a href="#formula">公式20選</a>
+      <a href="#b-pseudo">科目B 擬似言語</a>
+      <a href="#b-sec">科目B セキュリティ</a>
+      <a href="#key-sec">暗号・攻撃・SQL</a>
+      <a href="#check">持ち物チェック</a>
+      <button id="toggleQuiz" type="button">暗記モード: OFF</button>
+    </div>
+
+    <!-- 1. 本番の時間配分と鉄則 -->
+    <section id="plan">
+      <h2>1. 本番の時間配分と鉄則（受験戦略より抜粋）</h2>
+      <div class="box-danger">
+        <strong>絶対ルール：</strong>科目A終了後に科目Bへ進むと<strong>科目Aには戻れない</strong> ／ 誤答の減点はないので<strong>未解答は絶対ゼロ</strong>！
+      </div>
+      <div class="grid2">
+        <div class="mini-card">
+          <b>科目A（90分 / 60問・目標42問）</b>
+          <ul>
+            <li><strong>1周目は60分</strong>で最後まで解き切る。</li>
+            <li>30秒考えて分からなければ見当をつけて解答＋<strong>見直しフラグ</strong>。</li>
+            <li>計算問題は<strong>2分超えたら一旦飛ばす</strong>。</li>
+            <li>残り30分でフラグ問題を回収。</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <b>科目B（100分 / 20問・目標14問）</b>
+          <ul>
+            <li><strong>セキュリティ4問</strong>は1問3〜4分で全問正解を狙う。</li>
+            <li><strong>アルゴリズム16問</strong>は1問5分強。<strong>8分超えたら絞って次へ</strong>。</li>
+            <li>コードより先に<strong>「問題文（何をする関数か）＋選択肢」</strong>を読む。</li>
+            <li>残り10分を切ったら未解答を全て埋める。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 公式まとめ20選 -->
+    <section id="formula">
+      <h2>2. 教科書「公式まとめ」全20選（直前用）</h2>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>分野</th><th>公式</th><th>すぐ使える例</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>表せる種類</td><td>nビット → <span class="mask">2<sup>n</sup> 種類</span></td><td>36種類 → 6ビット</td></tr>
+            <tr><td>2の補数の範囲</td><td><span class="mask">−2<sup>n−1</sup> 〜 2<sup>n−1</sup> − 1</span></td><td>8ビット：−128〜127</td></tr>
+            <tr><td>シフト</td><td>左に kビット → <span class="mask">2<sup>k</sup> 倍</span></td><td>(4x＋x)×2 ＝ 10x</td></tr>
+            <tr><td>CPU性能</td><td>命令数/秒 ＝ <span class="mask">クロック周波数 ÷ CPI</span></td><td>1GHz ÷ 0.8 ＝ 12.5億命令/秒</td></tr>
+            <tr><td>パイプライン</td><td><span class="mask">ステージ数 ＋ 命令数 − 1</span></td><td>5段・20命令 → 24</td></tr>
+            <tr><td>キャッシュ</td><td><span class="mask">h×キャッシュ ＋ (1−h)×主記憶</span></td><td>0.9×10＋0.1×100 ＝ 19ns</td></tr>
+            <tr><td>磁気ディスク</td><td><span class="mask">シーク ＋ 1回転の半分 ＋ 転送</span></td><td>20＋5＋2 ＝ 27ms</td></tr>
+            <tr><td>稼働率</td><td>MTBF ÷ (MTBF＋MTTR)<br>直列 <span class="mask">R₁R₂</span> ／ 並列 <span class="mask">1−(1−R₁)(1−R₂)</span></td><td>0.9と0.8 → 直列0.72, 並列0.98</td></tr>
+            <tr><td>2分探索</td><td>最大 <span class="mask">⌊log₂n⌋ ＋ 1 回</span></td><td>2,000件 → 11回</td></tr>
+            <tr><td>木構造</td><td>辺の数 ＝ <span class="mask">頂点数 − 1</span></td><td>15頂点 → 14本</td></tr>
+            <tr><td>グラフ</td><td>次数の合計 ＝ <span class="mask">辺の数 × 2</span></td><td>次数の合計12 → 6本</td></tr>
+            <tr><td>ヒープ（配列）</td><td>子 <span class="mask">2i と 2i＋1</span> ／ 親 <span class="mask">i ÷ 2 の商</span></td><td>6番の親は3番</td></tr>
+            <tr><td>サブネット</td><td><span class="mask">2^(ホスト部ビット数) − 2</span></td><td>/26 → 62台（/24:254, /25:126, /27:30, /28:14）</td></tr>
+            <tr><td>伝送時間</td><td><span class="mask">ビット数 ÷ (速度 × 効率)</span></td><td>80Mビット ÷ 80Mbps ＝ 1秒</td></tr>
+            <tr><td>共通鍵の数</td><td><span class="mask">n(n − 1) ÷ 2</span></td><td>10人 → 45個</td></tr>
+            <tr><td>許容停止時間</td><td><span class="mask">期間 × (1 − 稼働率)</span></td><td>30日・99.9% → 43.2分</td></tr>
+            <tr><td>EVM</td><td><span class="mask">SV＝EV−PV</span> ／ <span class="mask">CV＝EV−AC</span></td><td>マイナスなら遅れ／コスト超過</td></tr>
+            <tr><td>三点見積り</td><td><span class="mask">(楽観 ＋ 4×最可能 ＋ 悲観) ÷ 6</span></td><td>(4＋24＋14)÷6 ＝ 7</td></tr>
+            <tr><td>損益分岐点</td><td><span class="mask">固定費 ÷ (1 − 変動費率)</span></td><td>400 ÷ 0.4 ＝ 1,000</td></tr>
+            <tr><td>減価償却（定額法）</td><td><span class="mask">(取得価額 − 残存価額) ÷ 耐用年数</span></td><td>300 ÷ 5 ＝ 60</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 科目B 擬似言語 -->
+    <section id="b-pseudo">
+      <h2>3. 科目B：擬似言語の記法・攻略法・頻出パターン</h2>
+      <div class="box-warn">
+        <strong>ミス防止の4大チェック：</strong>
+        ① 配列の要素番号は基本 <strong>1から</strong>（念のため問題文冒頭を確認） ／
+        ② <strong>トレース表</strong>を必ずメモ用紙に書く ／
+        ③ 添字の穴埋めは <strong>n=5, i=1 など具体値を代入</strong>して選択肢を絞る ／
+        ④ <code>if / elseif</code> は最初に真になった1つだけ実行、<code>A and B</code> は A が偽なら B を評価しない（短絡評価）
+      </div>
+
+      <h3>よく出る6パターン</h3>
+      <div class="grid2">
+        <div class="mini-card">
+          <b>① 最大値の位置（＞ と ≧ の違い）</b>
+          <pre>k ← 1
+for (i を 2 から aの要素数 まで)
+  if (a[i] > a[k]) k ← i
+endfor</pre>
+          <small><code>&gt;</code> は同値なら<strong>最初</strong>、<code>≧</code> は<strong>最後</strong>の位置。</small>
+        </div>
+        <div class="mini-card">
+          <b>② 2値の交換（swap）</b>
+          <pre>tmp ← a[i]
+a[i] ← a[j]
+a[j] ← tmp</pre>
+          <small>逆順の相手添字は <code>n − i ＋ 1</code>（1始まり配列）。</small>
+        </div>
+        <div class="mini-card">
+          <b>③ 2分探索（ソート済み前提）</b>
+          <pre>while (low ≦ high)
+  mid ← (low + high) ÷ 2 の商
+  if (a[mid] = x) return mid
+  elseif (a[mid] &lt; x) low ← mid + 1
+  else high ← mid - 1
+endwhile</pre>
+        </div>
+        <div class="mini-card">
+          <b>④ 連結リストをたどる</b>
+          <pre>p ← listHead
+while (p が 未定義でない)
+  p.val を処理
+  p ← p.next
+endwhile</pre>
+        </div>
+        <div class="mini-card">
+          <b>⑤ 桁を下の位から取り出す</b>
+          <pre>while (x > 0)
+  d ← x mod 10  /* 2進数なら mod 2 */
+  x ← x ÷ 10 の商
+endwhile</pre>
+        </div>
+        <div class="mini-card">
+          <b>⑥ 再帰（小さい値から表にする）</b>
+          <pre>○整数型: fact(整数型: n)
+  if (n ≦ 1) return 1
+  return n × fact(n - 1)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 科目B セキュリティ -->
+    <section id="b-sec">
+      <h2>4. 科目B：情報セキュリティ問題の鉄則</h2>
+      <div class="box-ok">
+        <strong>インシデント発生時の正しい順番（超頻出）：</strong>
+        <ol style="margin:4px 0 0;">
+          <li><strong>被害拡大の防止</strong>：LANケーブルを抜く・Wi-Fiを切る（※<strong>電源は切らない</strong>＝メモリ上の証拠・調査手掛かりが消えるため）</li>
+          <li><strong>速やかに報告</strong>：情報システム部門・CSIRTへ報告</li>
+          <li><strong>原因と影響範囲の調査</strong></li>
+          <li><strong>再発防止策の実施</strong>（教育・ルール・技術対策・定期点検）</li>
+        </ol>
+      </div>
+      <div class="box-danger">
+        <strong>誤りになりやすいNG選択肢：</strong>「様子を見る」「自分で削除して報告しない」「とりあえず再起動する」「個人の判断に任せる」
+      </div>
+    </section>
+
+    <!-- 5. 暗号・攻撃・SQL・ポート -->
+    <section id="key-sec">
+      <h2>5. 暗記で落とせない定番4点（暗号・攻撃・SQL・ポート）</h2>
+      <h3>公開鍵暗号 vs デジタル署名</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>方式</th><th>目的</th><th>送信者が使う鍵</th><th>受信者が使う鍵</th></tr></thead>
+          <tbody>
+            <tr><td><strong>公開鍵暗号</strong></td><td><span class="mask">機密性</span></td><td><span class="mask">受信者の公開鍵</span>（暗号化）</td><td><span class="mask">受信者の秘密鍵</span>（復号）</td></tr>
+            <tr><td><strong>デジタル署名</strong></td><td><span class="mask">真正性・完全性・否認防止</span></td><td><span class="mask">送信者の秘密鍵</span>（署名）</td><td><span class="mask">送信者の公開鍵</span>（検証）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>攻撃と対策・SQL・ポート番号（超圧縮）</h3>
+      <ul>
+        <li><strong>SQLインジェクション</strong> → <span class="mask">プレースホルダ（バインド機構）</span></li>
+        <li><strong>XSS</strong> → <span class="mask">HTMLエスケープ</span> ／ <strong>CSRF</strong> → <span class="mask">秘密トークン検証</span></li>
+        <li><strong>SQL実行順</strong>：<code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code>（<code>HAVING</code> は集計後の絞込、NULL判定は <code>IS NULL</code>）</li>
+        <li><strong>ポート番号</strong>：FTP <code>20/21</code>, SSH <code>22</code>, SMTP <code>25</code>, DNS <code>53</code>, HTTP <code>80</code>, POP3 <code>110</code>, IMAP <code>143</code>, HTTPS <code>443</code></li>
+      </ul>
+    </section>
+
+    <!-- 6. 当日チェックリスト -->
+    <section id="check">
+      <h2>6. 当日チェックリスト（タップでチェック可）</h2>
+      <ul class="check-list">
+        <li><input type="checkbox" id="c1"><label for="c1"><strong>顔写真付きの本人確認書類（原本・有効期限内）</strong>を持った</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><strong>予約確認メール（受験番号・会場住所・開始時刻）</strong>を確認した</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">会場へ<strong>開始15〜30分前</strong>に到着するルートを確認した</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">空調対策の上着・休憩用の糖分（ラムネ・チョコ等）を用意した</label></li>
+        <li><input type="checkbox" id="c5"><label for="c5">科目A＝1周目60分／科目B＝セキュリティ確実＆トレース表／未解答ゼロ！</label></li>
+      </ul>
+      <div class="links">
+        <a href="./教科書.html#c13">教科書の公式まとめを開く</a>
+        <a href="./問題演習.html">問題演習でウォームアップ</a>
+        <a href="./過去問演習.html">過去問演習（CBT）</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const btn = document.getElementById('toggleQuiz');
+    const masks = document.querySelectorAll('.mask');
+    btn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('quiz-mode');
+      btn.classList.toggle('active', on);
+      btn.textContent = on ? '暗記モード: ON' : '暗記モード: OFF';
+      if (on) masks.forEach(m => m.classList.remove('revealed'));
+    });
+    masks.forEach(m => {
+      m.addEventListener('click', () => {
+        if (document.body.classList.contains('quiz-mode')) m.classList.toggle('revealed');
+      });
+    });
+  </script>
+</body>
+</html>
