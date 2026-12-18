@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>電車で5分復習キット：プロマネ・サマネ</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ng: #b91c1c;
+      --ng-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 10px 12px 60px;
+      font-size: 14.5px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    header {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.2rem; }
+    header p { margin: 0; font-size: 0.84rem; opacity: 0.92; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      background: rgba(248, 250, 252, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 8px 0;
+      z-index: 10;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 4px;
+    }
+    h3 { margin: 10px 0 5px; font-size: 0.92rem; }
+    ul, ol { margin: 5px 0 8px; padding-left: 19px; }
+    li { margin-bottom: 4px; }
+    .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      margin: 6px 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f5f9; font-weight: 700; }
+    .formula {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+    .callout {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      margin: 8px 0;
+    }
+    .mask {
+      background: #dbeafe;
+      color: #1e3a8a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    body.quiz-mode .mask:not(.revealed) {
+      background: #1e293b;
+      color: transparent;
+      user-select: none;
+    }
+
+    /* クイズUI */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .q-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .q-text {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    .choices { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      cursor: pointer;
+    }
+    .choice-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .choice-btn.ng { background: var(--ng-bg); border-color: var(--ng); color: var(--ng); }
+    .choice-btn:disabled { cursor: default; }
+    .expl {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      background: #f1f5f9;
+      display: none;
+    }
+    .expl.show { display: block; }
+    .quiz-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      gap: 8px;
+    }
+    .score-box {
+      text-align: center;
+      padding: 18px 12px;
+    }
+    .score-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="./index.html">← ポータル</a>
+      <a href="./直前抜粋.html">直前抜粋 →</a>
+    </div>
+
+    <header>
+      <h1>電車で5分復習キット：プロマネ・サマネ</h1>
+      <p>片手で記憶を総復習 → そのまま頻出15問タップクイズで定着！</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="pm">① プロマネ要点</button>
+      <button class="tab-btn" data-tab="sm">② サマネ・監査</button>
+      <button class="tab-btn" data-tab="quiz">③ 15問クイズ</button>
+    </div>
+
+    <!-- ① プロマネ要点 -->
+    <div id="tab-pm" class="panel active">
+      <div class="toolbar">
+        <span style="font-size:0.82rem;color:var(--muted);">青字は暗記モードで隠せます</span>
+        <button class="btn toggle-mask" type="button">暗記モード: OFF</button>
+      </div>
+
+      <section>
+        <h2>1. PMBOK・WBS・調達の流れ</h2>
+        <ul>
+          <li><strong>WBS</strong>：成果物を基準に作業を階層分解。最下層を <span class="mask">ワークパッケージ</span> という（担当者・期間・費用を決められる単位）。</li>
+          <li><strong>スコープ</strong>：含む作業・除外する作業の範囲。変更時は「統合」で費用・期間・要員を調整。</li>
+          <li><strong>調達の順番</strong>：<span class="mask">RFI</span>（情報提供依頼）→ <span class="mask">RFP</span>（提案依頼書）→ 提案書・見積り → ベンダ選定 → 契約。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. アローダイアグラム＆期間短縮</h2>
+        <ul>
+          <li><strong>最早結合点時刻</strong>：前から足す。合流点では <span class="mask">大きい方</span> を取る。</li>
+          <li><strong>最遅結合点時刻</strong>：後ろから引く。分岐点では <span class="mask">小さい方</span> を取る。</li>
+          <li><strong>クリティカルパス</strong>：最早＝最遅の点をつなぐ<strong>最長経路</strong>（余裕0日）。ダミー作業は <span class="mask">0日</span>（順序関係だけ表す点線）。</li>
+          <li><strong>余裕日数（トータルフロート）</strong>＝ <code>後の最遅 − 前の最早 − 所要日数</code></li>
+        </ul>
+        <div class="callout">
+          <strong>期間短縮の2手法（超頻出！）</strong><br />
+          ・<span class="mask">クラッシング</span>：人や費用を追加して短縮（1日短縮あたりの費用が安い作業から）<br />
+          ・<span class="mask">ファストトラッキング</span>：本来順番に行う作業を<strong>並行実施</strong>して短縮（手戻りリスク増）
+        </div>
+      </section>
+
+      <section>
+        <h2>3. 見積り手法とEVM（計算の型）</h2>
+        <div class="formula">
+          必要人数 ＝ 残り作業量（人月）÷ 残り期間（月）<br />
+          三点見積り ＝ (楽観 ＋ 4×最可能 ＋ 悲観) ÷ 6<br />
+          EVM：SV ＝ <span class="mask">EV − PV</span>（負で遅れ） ／ CV ＝ <span class="mask">EV − AC</span>（負でコスト超過）
+        </div>
+        <ul>
+          <li><strong>PV</strong>（計画値）・<strong>EV</strong>（出来高＝実際に終わった作業の価値）・<strong>AC</strong>（実コスト）</li>
+          <li><strong>COCOMO</strong>：<span class="mask">プログラム行数</span>に能力・信頼性等の係数を掛ける（全分野に適用可）。</li>
+          <li><strong>ファンクションポイント（FP）法</strong>：利用者から見える<span class="mask">入出力・ファイル数</span>×重み付け係数×複雑さ補正係数。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. リスク対応（脅威4・好機4）＆ QC七つ道具</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>脅威（リスク）</th><th>意味</th><th>好機（チャンス）</th><th>意味</th></tr></thead>
+            <tbody>
+              <tr><td><span class="mask">回避</span></td><td>発生確率を0にする</td><td><span class="mask">活用</span></td><td>確実に起こす</td></tr>
+              <tr><td><span class="mask">転嫁</span></td><td>第三者へ移す（保険等）</td><td><span class="mask">共有</span></td><td>第三者と組んで獲得</td></tr>
+              <tr><td><span class="mask">軽減</span></td><td>確率・影響を小さく</td><td><span class="mask">強化</span></td><td>確率・影響を大きく</td></tr>
+              <tr><td>受容</td><td>何もしない</td><td>受容</td><td>何もしない</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>パレート図</strong>：件数の多い順の棒＋累積比率の折れ線（<span class="mask">重点的に対策すべき上位項目</span>が分かる）。</li>
+          <li><strong>特性要因図</strong>：結果と原因を<span class="mask">魚の骨</span>で整理。</li>
+          <li><strong>管理図</strong>：UCL/LCL（管理限界）の外に出た点から<span class="mask">工程の異常</span>を見つける。</li>
+          <li><strong>散布図</strong>：2変数の相関 ／ <strong>ヒストグラム</strong>：度数分布（ばらつき） ／ <strong>層別</strong>：属性別に分けて特徴を見る。</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ② サマネ・監査要点 -->
+    <div id="tab-sm" class="panel">
+      <div class="toolbar">
+        <span style="font-size:0.82rem;color:var(--muted);">青字は暗記モードで隠せます</span>
+        <button class="btn toggle-mask" type="button">暗記モード: OFF</button>
+      </div>
+
+      <section>
+        <h2>1. ITIL：障害対応の流れで一発暗記</h2>
+        <ol>
+          <li><strong>サービスデスク</strong>：問合せ窓口を1つに集約（<span class="mask">SPOC</span>：単一窓口）。</li>
+          <li><strong>インシデント管理</strong>：再起動など回避策で<span class="mask">とにかく早く復旧</span>させる。</li>
+          <li><strong>問題管理</strong>：再発防止のため<span class="mask">根本原因</span>を調査・特定する。</li>
+          <li><strong>変更管理</strong>：<span class="mask">RFC</span>（変更要求）を評価・承認する（却下分も含め全件記録）。</li>
+          <li><strong>リリース管理</strong>：承認された変更を本番へ適用 ＋ <strong>構成管理</strong>で <span class="mask">CMDB</span> を更新。</li>
+        </ol>
+        <div class="callout">
+          <strong>エスカレーション2種の区別</strong><br />
+          ・<span class="mask">機能的エスカレーション</span>：技術的な<strong>専門部署</strong>へ引き継ぐ<br />
+          ・<span class="mask">階層的エスカレーション</span>：判断権限を持つ<strong>上司（上位職）</strong>へ引き継ぐ
+        </div>
+      </section>
+
+      <section>
+        <h2>2. SLA・キャパシティ・TCO</h2>
+        <ul>
+          <li><strong>SLA（サービスレベル合意書）</strong>：稼働率や応答時間など、提供者と利用者で合意した品質目標。</li>
+          <li><strong>許容停止時間</strong>＝ <code>期間 × (1 − 稼働率)</code>（例：30日＝43,200分、稼働率99.9% → <span class="mask">43.2分</span>）。</li>
+          <li><strong>キャパシティ管理</strong>：将来の負荷増加を予測し、必要な性能・容量を確保。</li>
+          <li><strong>TCO（総所有費用）</strong>：導入費だけでなく、<span class="mask">運用・保守・廃棄までの総費用</span>。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. BCP（事業継続）と RPO・RTO・RLO</h2>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>指標</th><th>意味</th><th>覚え方</th></tr></thead>
+            <tbody>
+              <tr><td><strong><span class="mask">RPO</span></strong>（目標復旧時点）</td><td>障害前のどの時点のデータまで戻すか</td><td>Point＝時点（過去へ戻る幅）</td></tr>
+              <tr><td><strong><span class="mask">RTO</span></strong>（目標復旧時間）</td><td>障害発生から再開までにかける時間</td><td>Time＝時間（再開までの時間）</td></tr>
+              <tr><td><strong><span class="mask">RLO</span></strong>（目標復旧レベル）</td><td>通常時のどの程度（%）まで戻すか</td><td>Level＝水準（業務の戻し具合）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>バックアップ比較（日曜フル＋月〜木取得、木曜夜に障害）</h3>
+        <ul>
+          <li><strong>差分バックアップ</strong>：日曜フル以降の全変更を取得 → 復旧は「フル＋<span class="mask">木曜の差分だけ</span>」（復旧が速い）。</li>
+          <li><strong>増分バックアップ</strong>：前日以降の差分だけ取得 → 復旧は「フル＋<span class="mask">月火水木の増分すべて</span>」（毎日の取得が速い）。</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. システム監査の絶対ルール</h2>
+        <ul>
+          <li><strong>独立性</strong>：監査人は被監査部門から独立（<span class="mask">そのシステムを開発した人は監査不可</span>）。</li>
+          <li><strong>手順</strong>：監査計画 → 予備調査 → 本調査（監査証拠→監査調書）→ 監査報告 → フォローアップ。</li>
+          <li><strong>改善の責任</strong>：監査人は助言・提案まで。実際に改善を行う責任は <span class="mask">監査された部門（被監査部門）</span> にある。</li>
+          <li><strong>内部統制（職務の分離）</strong>：プログラム開発者と本番移行承認者を別々にするなど、不正・誤りを防ぐ仕組み。</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ③ 15問クイズ -->
+    <div id="tab-quiz" class="panel">
+      <section id="quizBox">
+        <div class="quiz-meta">
+          <span id="qProgress">第 1 / 15 問</span>
+          <span id="qScore">正解 0</span>
+        </div>
+        <div id="qBadge" class="q-badge">プロマネ</div>
+        <p id="qText" class="q-text"></p>
+        <div id="qChoices" class="choices"></div>
+        <div id="qExpl" class="expl"></div>
+        <div class="quiz-actions">
+          <button id="restartBtn" class="btn" type="button">最初から</button>
+          <button id="nextBtn" class="btn primary" type="button" style="display:none;">次の問題 →</button>
+        </div>
+      </section>
+
+      <section id="resultBox" style="display:none;">
+        <div class="score-box">
+          <div>お疲れさま！今回の結果</div>
+          <div id="finalScore" class="score-num">0 / 15</div>
+          <p id="finalMsg" style="font-size:0.9rem;color:var(--muted);"></p>
+          <div style="display:flex;justify-content:center;gap:10px;margin-top:14px;">
+            <button id="retryWrongBtn" class="btn primary" type="button">間違えた問題だけ解き直す</button>
+            <button id="retryAllBtn" class="btn" type="button">全15問をもう一度</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // タブ切替
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = { pm: document.getElementById('tab-pm'), sm: document.getElementById('tab-sm'), quiz: document.getElementById('tab-quiz') };
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        Object.values(panels).forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        panels[btn.dataset.tab].classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 暗記モード
+    const toggleBtns = document.querySelectorAll('.toggle-mask');
+    const masks = document.querySelectorAll('.mask');
+    toggleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const on = document.body.classList.toggle('quiz-mode');
+        toggleBtns.forEach(b => {
+          b.classList.toggle('primary', on);
+          b.textContent = on ? '暗記モード: ON' : '暗記モード: OFF';
+        });
+        if (on) masks.forEach(m => m.classList.remove('revealed'));
+      });
+    });
+    masks.forEach(m => {
+      m.addEventListener('click', () => {
+        if (document.body.classList.contains('quiz-mode')) m.classList.toggle('revealed');
+      });
+    });
+
+    // 頻出15問クイズ
+    const ALL_QUESTIONS = [
+      {
+        cat: "プロマネ",
+        q: "スケジュール短縮技法のうち、本来は順番に行う設計と製造などの作業を並行して進める手法はどれか。",
+        c: ["クラッシング", "ファストトラッキング", "クリティカルチェーン", "資源平準化"],
+        a: 1,
+        e: "並行実施＝ファストトラッキング（手戻りリスクあり）。人や費用を追加して短縮するのがクラッシング。"
+      },
+      {
+        cat: "プロマネ",
+        q: "EVMで PV＝100万円、EV＝80万円、AC＝90万円 のとき、現在の状況として正しいものはどれか。",
+        c: ["予定より進み、コストも予算内", "予定より遅れ、コストも予算超過", "予定より遅れ、コストは予算内", "予定より進み、コストは予算超過"],
+        a: 1,
+        e: "SV＝EV−PV＝−20（遅れ）、CV＝EV−AC＝−10（コスト超過）。どちらもマイナスは悪い状態！"
+      },
+      {
+        cat: "プロマネ",
+        q: "アローダイアグラムで「最早結合点時刻」と「最遅結合点時刻」を求めるとき、合流点・分岐点での選び方の組合せはどれか。",
+        c: ["最早：大きい方 ／ 最遅：小さい方", "最早：小さい方 ／ 最遅：大きい方", "両方とも大きい方", "両方とも小さい方"],
+        a: 0,
+        e: "最早は前の作業が全部終わるまで始められないので「大きい方」、最遅は遅らせないギリギリなので「小さい方」。"
+      },
+      {
+        cat: "プロマネ",
+        q: "見積り手法のうち、利用者から見える画面・帳票・ファイル数などに複雑さの係数を掛けて規模を見積もる手法はどれか。",
+        c: ["COCOMO", "プログラムステップ法", "ファンクションポイント法", "類推法"],
+        a: 2,
+        e: "入出力・ファイル数ベース＝ファンクションポイント法。予想行数に能力係数を掛けるのはCOCOMO。"
+      },
+      {
+        cat: "プロマネ",
+        q: "三点見積りで、楽観値4日・最可能値6日・悲観値14日のとき、見積り日数は何日か。",
+        c: ["6日", "7日", "8日", "9日"],
+        a: 1,
+        e: "(4 ＋ 4×6 ＋ 14) ÷ 6 ＝ 42 ÷ 6 ＝ 7日。"
+      },
+      {
+        cat: "プロマネ",
+        q: "リスク（脅威）への対応戦略のうち、保険に加入したり外部へ委託したりして影響を第三者に移す戦略はどれか。",
+        c: ["回避", "軽減", "転嫁", "受容"],
+        a: 2,
+        e: "保険・外注で第三者へ移す＝転嫁。確率0にするのが回避、小さくするのが軽減。"
+      },
+      {
+        cat: "プロマネ",
+        q: "QC七つ道具のうち、不良件数の多い順に棒グラフを並べ、累積比率の折れ線を重ねて重点対策項目を絞る図はどれか。",
+        c: ["特性要因図", "パレート図", "管理図", "散布図"],
+        a: 1,
+        e: "多い順の棒＋累積比率＝パレート図。魚の骨＝特性要因図、管理限界線＝管理図。"
+      },
+      {
+        cat: "プロマネ",
+        q: "全体60人月の開発で24人月が完了した。残りを3か月で終えるには何人必要か。",
+        c: ["8人", "10人", "12人", "14人"],
+        a: 2,
+        e: "残り 60 − 24 ＝ 36人月。36人月 ÷ 3か月 ＝ 12人。"
+      },
+      {
+        cat: "サマネ",
+        q: "ITILにおいて、障害発生時にまず回避策などでサービスを迅速に復旧させることを目的とするプロセスはどれか。",
+        c: ["問題管理", "インシデント管理", "変更管理", "構成管理"],
+        a: 1,
+        e: "とにかく早く復旧＝インシデント管理。根本原因を究明して再発防止するのが問題管理。"
+      },
+      {
+        cat: "サマネ",
+        q: "サービスデスクで解決できない問合せを、技術的な専門部署へ引き継ぐことを何というか。",
+        c: ["階層的エスカレーション", "機能的エスカレーション", "シングルポイントオブコンタクト", "ワークアラウンド"],
+        a: 1,
+        e: "専門部署へ＝機能的エスカレーション。上位権限者（上司）へ＝階層的エスカレーション。"
+      },
+      {
+        cat: "サマネ",
+        q: "BCPの指標のうち、障害発生から「サービスを再開するまでの目標時間」を表すものはどれか。",
+        c: ["RPO", "RTO", "RLO", "MTBF"],
+        a: 1,
+        e: "RTO（Recovery Time Objective：目標復旧時間）。RPOはどの時点まで戻すか、RLOはどのレベルまで戻すか。"
+      },
+      {
+        cat: "サマネ",
+        q: "日曜にフルバックアップ、月〜木に毎日バックアップを取り、木曜夜に障害が発生した。「日曜のフル＋木曜のバックアップだけ」で復旧できる方式はどれか。",
+        c: ["増分バックアップ", "差分バックアップ", "ミラーリング", "チェックポイント"],
+        a: 1,
+        e: "フル以降の全変更を取る「差分バックアップ」は、フル＋最新の差分だけで復旧できる。"
+      },
+      {
+        cat: "サマネ",
+        q: "SLAで30日（43,200分）の稼働率を99.9%以上と定めた。許容される最大停止時間は約何分か。",
+        c: ["4.3分", "43.2分", "72分", "432分"],
+        a: 1,
+        e: "停止許容率 0.1%（0.001）。43,200 × 0.001 ＝ 43.2分。"
+      },
+      {
+        cat: "システム監査",
+        q: "システム監査で指摘された問題点を、実際に改善する責任を負うのは誰か。",
+        c: ["システム監査人", "被監査部門（監査された部門）", "外部のセキュリティベンダ", "サービスデスク"],
+        a: 1,
+        e: "監査人は独立した立場で助言・提案を行うまで。改善の実施責任は被監査部門にある。"
+      },
+      {
+        cat: "システム監査",
+        q: "内部統制における「職務の分離」の例として適切なものはどれか。",
+        c: ["開発者が自ら本番環境への移行を承認する", "開発者と本番移行の承認者を別にする", "システム開発者がそのままシステム監査人になる", "パスワードを全員で共有する"],
+        a: 1,
+        e: "開発と本番移行の承認を分けることで、不正やミスを牽制できる。"
+      }
+    ];
+
+    let deck = [...ALL_QUESTIONS];
+    let idx = 0, score = 0, wrongList = [];
+
+    const qBox = document.getElementById('quizBox');
+    const rBox = document.getElementById('resultBox');
+    const qProgress = document.getElementById('qProgress');
+    const qScore = document.getElementById('qScore');
+    const qBadge = document.getElementById('qBadge');
+    const qText = document.getElementById('qText');
+    const qChoices = document.getElementById('qChoices');
+    const qExpl = document.getElementById('qExpl');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function renderQ() {
+      const item = deck[idx];
+      qProgress.textContent = `第 ${idx + 1} / ${deck.length} 問`;
+      qScore.textContent = `正解 ${score}`;
+      qBadge.textContent = item.cat;
+      qText.textContent = item.q;
+      qChoices.innerHTML = '';
+      qExpl.className = 'expl';
+      qExpl.textContent = '';
+      nextBtn.style.display = 'none';
+
+      const labels = ['ア', 'イ', 'ウ', 'エ'];
+      item.c.forEach((choice, i) => {
+        const b = document.createElement('button');
+        b.className = 'choice-btn';
+        b.textContent = `${labels[i]}　${choice}`;
+        b.onclick = () => answer(i, b);
+        qChoices.appendChild(b);
+      });
+    }
+
+    function answer(selected, btn) {
+      const item = deck[idx];
+      const btns = qChoices.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.a) b.classList.add('ok');
+      });
+      if (selected === item.a) {
+        score++;
+        qExpl.innerHTML = `<strong style="color:var(--ok)">◯ 正解！</strong> ${item.e}`;
+      } else {
+        btn.classList.add('ng');
+        wrongList.push(item);
+        qExpl.innerHTML = `<strong style="color:var(--ng)">✕ 惜しい！</strong> ${item.e}`;
+      }
+      qScore.textContent = `正解 ${score}`;
+      qExpl.classList.add('show');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = idx + 1 < deck.length ? '次の問題 →' : '結果を見る';
+    }
+
+    nextBtn.onclick = () => {
+      idx++;
+      if (idx < deck.length) {
+        renderQ();
+      } else {
+        qBox.style.display = 'none';
+        rBox.style.display = 'block';
+        document.getElementById('finalScore').textContent = `${score} / ${deck.length}`;
+        const rate = Math.round((score / deck.length) * 100);
+        document.getElementById('finalMsg').textContent =
+          rate >= 80 ? 'バッチリ仕上がっています！このまま本番へ！' :
+          rate >= 60 ? 'いい感じ！間違えた問題だけもう1周すると完璧です。' :
+          '要点タブをサッと見てから間違えた問題だけ解き直そう！';
+        document.getElementById('retryWrongBtn').style.display = wrongList.length ? 'inline-block' : 'none';
+      }
+    };
+
+    function startQuiz(list) {
+      deck = [...list];
+      idx = 0; score = 0; wrongList = [];
+      rBox.style.display = 'none';
+      qBox.style.display = 'block';
+      renderQ();
+    }
+
+    document.getElementById('restartBtn').onclick = () => startQuiz(ALL_QUESTIONS);
+    document.getElementById('retryAllBtn').onclick = () => startQuiz(ALL_QUESTIONS);
+    document.getElementById('retryWrongBtn').onclick = () => startQuiz(wrongList);
+
+    renderQ();
+  </script>
+</body>
+</html>
