@@ -226,6 +226,7 @@
     <div class="chips">
       <a href="#plan">時間配分</a>
       <a href="#formula">公式20選</a>
+      <a href="#hdd-calc">ディスク・単位計算</a>
       <a href="#b-pseudo">科目B 擬似言語</a>
       <a href="#b-sec">科目B セキュリティ</a>
       <a href="#sql-guide">SQL・GROUP BY</a>
@@ -294,6 +295,44 @@
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- 2-2. ハードディスク・単位・切り上げ計算の型 -->
+    <section id="hdd-calc">
+      <h2>2-2. ハードディスク・単位・切り上げ計算の型（ひっかけ注意！）</h2>
+      <div class="box-danger">
+        <strong>最大の罠：</strong>「余った部分は利用できない」とあったら、<strong>総容量で一気に割ってはいけない！</strong><br />
+        <strong>1ブロックごとに必ず「切り上げ」</strong>をしてから全体の個数を掛ける。
+      </div>
+
+      <h3>例題：磁気ディスクの必要シリンダ数（FE H17秋 問23）</h3>
+      <p style="font-size:0.86rem;margin:4px 0 8px;">
+        1レコード 500B × 50万件（50レコード＝1ブロック）。仕様：20トラック/シリンダ、25セクタ/トラック、512B/セクタ。「最後のセクタで余った部分は利用不可」のとき必要なシリンダ数は？
+      </p>
+      <ol style="font-size:0.88rem;">
+        <li><strong>1ブロックの容量</strong>：<code>500B × 50件 ＝ 25,000B</code></li>
+        <li><strong>1ブロックの必要セクタ数（ここで切り上げ！）</strong>：<code>25,000 ÷ 512 ＝ 48.82...</code> → <span class="mask">49セクタ</span>（※切り上げずに計算すると誤答 977 の罠にハマる！）</li>
+        <li><strong>総ブロック数 → 総セクタ数</strong>：<code>50万 ÷ 50 ＝ 1万ブロック</code> → <code>1万 × 49 ＝ 49万セクタ</code></li>
+        <li><strong>階段を上がる（セクタ → トラック → シリンダ）</strong>：<br />
+          必要トラック数：<code>49万 ÷ 25 ＝ 19,600トラック</code><br />
+          必要シリンダ数：<code>19,600 ÷ 20 ＝</code> <span class="mask">980シリンダ</span>（余りが出たら切り上げ）</li>
+      </ol>
+      <div class="box-warn">
+        <strong>切り上げ vs 切り捨ての判断ルール：</strong><br />
+        ・<strong>「必要な数（何セクタ／何シリンダ必要か）」</strong> → <span class="mask">切り上げ</span><br />
+        ・<strong>「1トラックに何ブロック格納できるか（またぎ不可）」</strong> → <span class="mask">切り捨て</span>
+      </div>
+
+      <h3>同系統の定番計算3パターン</h3>
+      <ul>
+        <li><strong>磁気ディスクの平均アクセス時間</strong>：<code>平均シーク ＋ 平均回転待ち（1回転÷2） ＋ 転送時間</code><br />
+          <small>※ 6,000rpm → 100回転/秒 → 1回転 10ms → 平均回転待ち ＝ <span class="mask">5ms</span></small></li>
+        <li><strong>ネットワーク伝送時間</strong>：<code>(バイト数 × 8) ÷ (回線速度 × 回線利用率)</code><br />
+          <small>※ バイト→ビットの <strong>×8</strong> を絶対に忘れない！</small></li>
+        <li><strong>画像・音声のデータ量</strong>：<br />
+          画像：<code>横 × 縦 × 1画素バイト数</code>（24bitフルカラー＝<span class="mask">3バイト</span>）<br />
+          音声：<code>サンプリング周波数(Hz) × 量子化ビット数 × 秒数 × ch数 ÷ 8</code></li>
+      </ul>
     </section>
 
     <!-- 3. 科目B 擬似言語 -->
