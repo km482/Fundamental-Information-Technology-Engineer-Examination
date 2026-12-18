@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>資料の問題 総ざらい（電車・スマホ高速復習）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ng: #b91c1c;
+      --ng-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 10px 12px 64px;
+      font-size: 14.5px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+    .topbar a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    header {
+      background: linear-gradient(135deg, #4338ca, #2563eb);
+      color: #fff;
+      padding: 16px 18px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.18rem; }
+    header p { margin: 0; font-size: 0.83rem; opacity: 0.92; }
+
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    select {
+      font: inherit;
+      font-size: 0.84rem;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      max-width: 100%;
+    }
+    .mode-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .mode-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+    .subbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* 一覧総ざらいカード */
+    .qcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .qcard.flagged {
+      border-color: var(--warn);
+      box-shadow: 0 0 0 1px var(--warn);
+    }
+    .qhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.src {
+      background: #f1f5f9;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .badge.pdf {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+    .flag-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .flag-btn.on {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: var(--warn);
+    }
+    .qbody {
+      font-weight: 700;
+      margin: 4px 0 8px;
+      white-space: pre-wrap;
+    }
+    pre.code {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      margin: 6px 0 8px;
+      white-space: pre;
+    }
+    .clist {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .clist li {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.88rem;
+      background: #fcfdff;
+    }
+    .qcard.open .clist li.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .ans-toggle {
+      width: 100%;
+      border: 1px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .expl-box {
+      display: none;
+      margin-top: 9px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--ok);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      line-height: 1.65;
+    }
+    .qcard.open .expl-box { display: block; }
+    .ans-label {
+      font-weight: 800;
+      color: var(--ok);
+      margin-bottom: 4px;
+    }
+
+    /* 1問1答クイズモード */
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      margin-bottom: 7px;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .choice-btn.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+    .choice-btn.ng { background: var(--ng-bg); border-color: var(--ng); color: var(--ng); }
+    .choice-btn:disabled { cursor: default; }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .empty {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="./index.html">← ポータル</a>
+      <a href="./電車復習_PM_SM.html">プロマネ・サマネ要点 →</a>
+    </div>
+
+    <header>
+      <h1>資料の問題 総ざらい（電車・スマホ高速復習）</h1>
+      <p>講義スライド・公開問題の全問題を「一覧タップ流し見」＆「1問1答」で一気に復習できます</p>
+    </header>
+
+    <div class="controls">
+      <div class="presets">
+        <button class="chip active" data-preset="pmsm_pdf">プロマネ・サマネ・監査（資料PDF）</button>
+        <button class="chip" data-preset="pmsm_all">プロマネ・サマネ・監査（全問）</button>
+        <button class="chip" data-preset="all_pdf">全分野（資料PDFのみ）</button>
+        <button class="chip" data-preset="all">全分野（全問）</button>
+        <button class="chip" data-preset="flagged">★ 要復習だけ</button>
+      </div>
+
+      <div class="row">
+        <label style="font-size:0.82rem;font-weight:700;">
+          分野で絞る：
+          <select id="catSelect">
+            <option value="">（プリセット通り）</option>
+          </select>
+        </label>
+        <label style="font-size:0.82rem;">
+          <input type="checkbox" id="onlyPdf"> 資料PDF掲載のみ
+        </label>
+      </div>
+
+      <div class="mode-bar">
+        <button id="modeList" class="mode-btn active" type="button">一覧で高速総ざらい</button>
+        <button id="modeQuiz" class="mode-btn" type="button">1問1答（4択演習）</button>
+      </div>
+    </div>
+
+    <div class="subbar">
+      <span id="countInfo">読み込み中...</span>
+      <div id="listActions" style="display:flex;gap:6px;">
+        <button id="openAllBtn" class="btn" type="button">解説をすべて開く</button>
+        <button id="closeAllBtn" class="btn" type="button">すべて閉じる</button>
+      </div>
+    </div>
+
+    <div id="listView"></div>
+    <div id="quizView" style="display:none;"></div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script>
+    const LABELS = ['ア', 'イ', 'ウ', 'エ'];
+    const FLAG_KEY = 'fe-souzarai-flags-v1';
+    let flags = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FLAG_KEY) || '[]');
+      if (Array.isArray(saved)) flags = new Set(saved);
+    } catch (e) {}
+    function saveFlags() {
+      try { localStorage.setItem(FLAG_KEY, JSON.stringify([...flags])); } catch (e) {}
+    }
+
+    // 問題に安定ID付与
+    const ALL_Q = QUESTIONS.map((q, i) => ({ ...q, _id: i }));
+
+    // 分野セレクト生成
+    const catSelect = document.getElementById('catSelect');
+    Object.entries(CATS).forEach(([k, v]) => {
+      const opt = document.createElement('option');
+      opt.value = k;
+      const cnt = ALL_Q.filter(q => q.cat === k).length;
+      opt.textContent = `${v}（${cnt}問）`;
+      catSelect.appendChild(opt);
+    });
+
+    let currentPreset = 'pmsm_pdf';
+    let currentMode = 'list';
+    let filtered = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+
+    const onlyPdfChk = document.getElementById('onlyPdf');
+    const countInfo = document.getElementById('countInfo');
+    const listView = document.getElementById('listView');
+    const quizView = document.getElementById('quizView');
+    const listActions = document.getElementById('listActions');
+
+    function isPdfQuestion(q) {
+      return q.from === 'slide' || q.from === 'kokai';
+    }
+
+    function applyFilter() {
+      const catVal = catSelect.value;
+      const pdfOnly = onlyPdfChk.checked;
+
+      filtered = ALL_Q.filter(q => {
+        if (currentPreset === 'flagged' && !flags.has(q._id)) return false;
+        if (catVal) {
+          if (q.cat !== catVal) return false;
+        } else {
+          if (currentPreset === 'pmsm_pdf' || currentPreset === 'pmsm_all') {
+            if (!['pm', 'sm', 'audit'].includes(q.cat)) return false;
+          }
+        }
+        if (pdfOnly && !isPdfQuestion(q)) return false;
+        if (!catVal && (currentPreset === 'pmsm_pdf' || currentPreset === 'all_pdf') && !isPdfQuestion(q)) return false;
+        return true;
+      });
+
+      countInfo.textContent = `表示中：${filtered.length} 問（★要復習：${flags.size} 問）`;
+      quizIdx = 0;
+      quizScore = 0;
+      render();
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function render() {
+      if (currentMode === 'list') {
+        listView.style.display = 'block';
+        quizView.style.display = 'none';
+        listActions.style.display = 'flex';
+        renderList();
+      } else {
+        listView.style.display = 'none';
+        quizView.style.display = 'block';
+        listActions.style.display = 'none';
+        renderQuiz();
+      }
+    }
+
+    function renderList() {
+      if (!filtered.length) {
+        listView.innerHTML = '<div class="empty">該当する問題がありません。別のフィルタを選んでください。</div>';
+        return;
+      }
+      const html = filtered.map((q, idx) => {
+        const isFlagged = flags.has(q._id);
+        const ansIdx = LABELS.indexOf(q.a);
+        const choicesHtml = q.c.map((c, ci) =>
+          `<li class="${ci === ansIdx ? 'correct' : ''}"><strong>${LABELS[ci]}</strong>　${escapeHtml(c)}</li>`
+        ).join('');
+        const codeHtml = q.code ? `<pre class="code">${escapeHtml(q.code)}</pre>` : '';
+        const pdfBadge = isPdfQuestion(q) ? `<span class="badge pdf">資料PDF</span>` : '';
+        return `
+          <article class="qcard ${isFlagged ? 'flagged' : ''}" data-id="${q._id}">
+            <div class="qhead">
+              <div class="badges">
+                <span class="badge">#${idx + 1} ${escapeHtml(CATS[q.cat] || q.cat)}</span>
+                ${pdfBadge}
+                <span class="badge src">${escapeHtml(q.s || '')}</span>
+              </div>
+              <button class="flag-btn ${isFlagged ? 'on' : ''}" type="button" data-flag="${q._id}">${isFlagged ? '★ 要復習' : '☆ 要復習'}</button>
+            </div>
+            <div class="qbody">${escapeHtml(q.q)}</div>
+            ${codeHtml}
+            <ul class="clist">${choicesHtml}</ul>
+            <button class="ans-toggle" type="button">正解と解説を見る</button>
+            <div class="expl-box">
+              <div class="ans-label">正解：${escapeHtml(q.a)}</div>
+              <div>${escapeHtml(q.e)}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      listView.innerHTML = html;
+
+      listView.querySelectorAll('.ans-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.qcard');
+          const open = card.classList.toggle('open');
+          btn.textContent = open ? '解説を閉じる' : '正解と解説を見る';
+        });
+      });
+
+      listView.querySelectorAll('.flag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.flag);
+          const card = btn.closest('.qcard');
+          if (flags.has(id)) {
+            flags.delete(id);
+            btn.classList.remove('on');
+            btn.textContent = '☆ 要復習';
+            card.classList.remove('flagged');
+          } else {
+            flags.add(id);
+            btn.classList.add('on');
+            btn.textContent = '★ 要復習';
+            card.classList.add('flagged');
+          }
+          saveFlags();
+          countInfo.textContent = `表示中：${filtered.length} 問（★要復習：${flags.size} 問）`;
+        });
+      });
+    }
+
+    function renderQuiz() {
+      if (!filtered.length) {
+        quizView.innerHTML = '<div class="empty">該当する問題がありません。別のフィルタを選んでください。</div>';
+        return;
+      }
+      if (quizIdx >= filtered.length) {
+        quizView.innerHTML = `
+          <div class="qcard" style="text-align:center;padding:24px 16px;">
+            <div style="font-size:1rem;color:var(--muted);">総ざらい完了！</div>
+            <div style="font-size:2rem;font-weight:800;color:var(--accent);margin:8px 0;">${quizScore} / ${filtered.length}</div>
+            <button class="btn primary" id="quizRestart" type="button">もう一度最初から</button>
+          </div>
+        `;
+        document.getElementById('quizRestart').onclick = () => { quizIdx = 0; quizScore = 0; renderQuiz(); };
+        return;
+      }
+      const q = filtered[quizIdx];
+      const isFlagged = flags.has(q._id);
+      const ansIdx = LABELS.indexOf(q.a);
+      const codeHtml = q.code ? `<pre class="code">${escapeHtml(q.code)}</pre>` : '';
+      const pdfBadge = isPdfQuestion(q) ? `<span class="badge pdf">資料PDF</span>` : '';
+      quizView.innerHTML = `
+        <div class="qcard ${isFlagged ? 'flagged' : ''}">
+          <div class="qhead">
+            <div class="badges">
+              <span class="badge">${quizIdx + 1} / ${filtered.length}</span>
+              <span class="badge">${escapeHtml(CATS[q.cat] || q.cat)}</span>
+              ${pdfBadge}
+              <span class="badge src">${escapeHtml(q.s || '')}</span>
+            </div>
+            <button class="flag-btn ${isFlagged ? 'on' : ''}" id="qFlagBtn" type="button">${isFlagged ? '★ 要復習' : '☆ 要復習'}</button>
+          </div>
+          <div class="qbody">${escapeHtml(q.q)}</div>
+          ${codeHtml}
+          <div id="qBtns">
+            ${q.c.map((c, i) => `<button class="choice-btn" data-i="${i}" type="button"><strong>${LABELS[i]}</strong>　${escapeHtml(c)}</button>`).join('')}
+          </div>
+          <div id="qExplBox" class="expl-box"></div>
+          <div class="nav-row">
+            <button class="btn" id="prevQ" type="button" ${quizIdx === 0 ? 'disabled' : ''}>← 前へ</button>
+            <button class="btn primary" id="nextQ" type="button">${quizIdx + 1 < filtered.length ? '次の問題 →' : '結果を見る'}</button>
+          </div>
+        </div>
+      `;
+
+      const flagBtn = document.getElementById('qFlagBtn');
+      flagBtn.onclick = () => {
+        if (flags.has(q._id)) {
+          flags.delete(q._id);
+          flagBtn.classList.remove('on');
+          flagBtn.textContent = '☆ 要復習';
+        } else {
+          flags.add(q._id);
+          flagBtn.classList.add('on');
+          flagBtn.textContent = '★ 要復習';
+        }
+        saveFlags();
+        countInfo.textContent = `表示中：${filtered.length} 問（★要復習：${flags.size} 問）`;
+      };
+
+      const btns = quizView.querySelectorAll('.choice-btn');
+      const explBox = document.getElementById('qExplBox');
+      btns.forEach(b => {
+        b.onclick = () => {
+          const picked = Number(b.dataset.i);
+          btns.forEach((bb, idx) => {
+            bb.disabled = true;
+            if (idx === ansIdx) bb.classList.add('ok');
+          });
+          if (picked === ansIdx) {
+            quizScore++;
+            explBox.innerHTML = `<div class="ans-label">◯ 正解！（${escapeHtml(q.a)}）</div><div>${escapeHtml(q.e)}</div>`;
+          } else {
+            b.classList.add('ng');
+            flags.add(q._id);
+            saveFlags();
+            flagBtn.classList.add('on');
+            flagBtn.textContent = '★ 要復習';
+            explBox.innerHTML = `<div class="ans-label" style="color:var(--ng);">✕ 惜しい！正解：${escapeHtml(q.a)}（★要復習に自動追加）</div><div>${escapeHtml(q.e)}</div>`;
+          }
+          explBox.style.display = 'block';
+        };
+      });
+
+      document.getElementById('prevQ').onclick = () => { if (quizIdx > 0) { quizIdx--; renderQuiz(); } };
+      document.getElementById('nextQ').onclick = () => { quizIdx++; renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    }
+
+    // イベント
+    document.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        ch.classList.add('active');
+        currentPreset = ch.dataset.preset;
+        catSelect.value = '';
+        onlyPdfChk.checked = (currentPreset === 'pmsm_pdf' || currentPreset === 'all_pdf');
+        applyFilter();
+      });
+    });
+
+    catSelect.addEventListener('change', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      currentPreset = 'custom';
+      applyFilter();
+    });
+
+    onlyPdfChk.addEventListener('change', applyFilter);
+
+    document.getElementById('modeList').onclick = () => {
+      currentMode = 'list';
+      document.getElementById('modeList').classList.add('active');
+      document.getElementById('modeQuiz').classList.remove('active');
+      render();
+    };
+    document.getElementById('modeQuiz').onclick = () => {
+      currentMode = 'quiz';
+      document.getElementById('modeQuiz').classList.add('active');
+      document.getElementById('modeList').classList.remove('active');
+      render();
+    };
+
+    document.getElementById('openAllBtn').onclick = () => {
+      listView.querySelectorAll('.qcard').forEach(c => {
+        c.classList.add('open');
+        const t = c.querySelector('.ans-toggle');
+        if (t) t.textContent = '解説を閉じる';
+      });
+    };
+    document.getElementById('closeAllBtn').onclick = () => {
+      listView.querySelectorAll('.qcard').forEach(c => {
+        c.classList.remove('open');
+        const t = c.querySelector('.ans-toggle');
+        if (t) t.textContent = '正解と解説を見る';
+      });
+    };
+
+    onlyPdfChk.checked = true;
+    applyFilter();
+  </script>
+</body>
+</html>
