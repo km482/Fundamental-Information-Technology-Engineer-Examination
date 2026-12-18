@@ -228,7 +228,8 @@
       <a href="#formula">公式20選</a>
       <a href="#b-pseudo">科目B 擬似言語</a>
       <a href="#b-sec">科目B セキュリティ</a>
-      <a href="#key-sec">暗号・攻撃・SQL</a>
+      <a href="#sql-guide">SQL・GROUP BY</a>
+      <a href="#key-sec">暗号・攻撃・ポート</a>
       <a href="#check">持ち物チェック</a>
       <button id="toggleQuiz" type="button">暗記モード: OFF</button>
     </div>
@@ -373,9 +374,61 @@ endwhile</pre>
       </div>
     </section>
 
-    <!-- 5. 暗号・攻撃・SQL・ポート -->
+    <!-- 5. SQL集計・GROUP BY 完全整理 -->
+    <section id="sql-guide">
+      <h2>5. SQL集計・GROUP BY（記述順 vs 評価順・5つの禁則）</h2>
+      <div class="box-warn">
+        <strong>混乱の元は「書く順番」と「動く順番」の違い！</strong><br />
+        ルールはすべて<strong>動く順番（評価順序）</strong>で決まる。
+      </div>
+
+      <h3>記述順序 vs 評価順序（実際に動く順番）</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>順</th><th>書く順番（構文）</th><th>動く順番（評価順）</th><th>役割</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><code>SELECT</code></td><td><strong><code>FROM</code></strong></td><td>テーブル読み込み・結合</td></tr>
+            <tr><td>2</td><td><code>FROM</code></td><td><strong><code>WHERE</code></strong></td><td>グループ化<strong>前</strong>に「1行ごと」絞込（集合関数NG）</td></tr>
+            <tr><td>3</td><td><code>WHERE</code></td><td><strong><code>GROUP BY</code></strong></td><td>指定した列の値ごとに「箱」へ分ける</td></tr>
+            <tr><td>4</td><td><code>GROUP BY</code></td><td><strong><code>HAVING</code></strong></td><td>グループ化<strong>後</strong>に「箱ごと」絞込（集合関数OK）</td></tr>
+            <tr><td>5</td><td><code>HAVING</code></td><td><strong><code>SELECT</code></strong></td><td>出力列の決定・集合関数の計算・別名（<code>AS</code>）付与</td></tr>
+            <tr><td>6</td><td><code>ORDER BY</code></td><td><strong><code>ORDER BY</code></strong></td><td>最終結果の並べ替え（<code>AS</code> の別名OK）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>GROUP BY した瞬間のイメージ（「1つの箱 ＝ 出力1行」）</h3>
+      <div class="box-ok">
+        <code>GROUP BY 注文日</code> を実行すると、元の表が注文日ごとの<strong>「箱」</strong>に分かれる：<br />
+        ・<strong>【箱① 12/01】</strong>（りんご 10, みかん 20）→ 合計 30<br />
+        ・<strong>【箱② 12/02】</strong>（りんご 50, バナナ 30, ぶどう 40）→ 合計 120<br />
+        <code>HAVING SUM(数量) &gt; 100</code> で箱①ごと捨て、<code>SELECT</code> で残った箱を<strong>1箱＝1行</strong>にまとめる。<br />
+        ※ グループ化キーに <code>NULL</code> がある場合はエラーにならず、<span class="mask">NULL専用の1つの箱</span>にまとまる。
+      </div>
+
+      <h3>試験に出る5つの禁則と理由</h3>
+      <ol>
+        <li><strong><code>WHERE</code> に集合関数（<code>SUM</code> 等）は書けない</strong> → <code>WHERE</code> は <code>GROUP BY</code> より前に動くため。集計条件は <span class="mask">HAVING</span> を使う。</li>
+        <li><strong><code>GROUP BY</code> に無い普通の列は <code>SELECT</code> に書けない</strong> → 箱の中に複数値（りんご・みかん）が混ざり1つに決まらないため。<code>SELECT</code> に書けるのは <span class="mask">GROUP BY の列・集合関数・定数</span> のみ。</li>
+        <li><strong><code>GROUP BY</code> なしで普通の列と集合関数を混ぜられない</strong> → 集合関数が表全体を1行にまとめるため、普通の列と行数が合わない。</li>
+        <li><strong>集合関数の入れ子（<code>AVG(SUM(数量))</code> 等）は禁止</strong> → 標準SQLでは1段階のみ。2段階集計は <span class="mask">副問合せ（サブクエリ / WITH）</span> で分ける。</li>
+        <li><strong><code>SELECT</code> の別名（<code>AS</code>）は <code>WHERE</code> や <code>GROUP BY</code> で使えない</strong> → <code>SELECT</code> は後から動くため（<span class="mask">ORDER BY</span> では使える）。</li>
+      </ol>
+
+      <h3>正しいSQLの型（WHERE と HAVING の併用）</h3>
+      <pre>SELECT 注文日             -- ⑤ 残った箱の注文日を出力
+FROM 注文明細             -- ① テーブル読込
+WHERE 数量 &gt;= 10          -- ② 箱分け「前」に10未満の行を除外
+GROUP BY 注文日           -- ③ 注文日ごとの箱に分ける
+HAVING SUM(数量) &gt; 1000   -- ④ 箱分け「後」に合計1000超えの箱だけ残す</pre>
+      <p style="font-size:0.84rem;margin:4px 0 0;">※ <code>NULL</code> 判定は <code>= NULL</code> ではなく <span class="mask">IS NULL / IS NOT NULL</span>。</p>
+    </section>
+
+    <!-- 6. 暗号・攻撃・ポート -->
     <section id="key-sec">
-      <h2>5. 暗記で落とせない定番4点（暗号・攻撃・SQL・ポート）</h2>
+      <h2>6. 暗記で落とせない定番（暗号・攻撃・ポート）</h2>
       <h3>公開鍵暗号 vs デジタル署名</h3>
       <div class="tablewrap">
         <table>
@@ -387,18 +440,17 @@ endwhile</pre>
         </table>
       </div>
 
-      <h3>攻撃と対策・SQL・ポート番号（超圧縮）</h3>
+      <h3>攻撃と対策・ポート番号（超圧縮）</h3>
       <ul>
         <li><strong>SQLインジェクション</strong> → <span class="mask">プレースホルダ（バインド機構）</span></li>
         <li><strong>XSS</strong> → <span class="mask">HTMLエスケープ</span> ／ <strong>CSRF</strong> → <span class="mask">秘密トークン検証</span></li>
-        <li><strong>SQL実行順</strong>：<code>FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY</code>（<code>HAVING</code> は集計後の絞込、NULL判定は <code>IS NULL</code>）</li>
         <li><strong>ポート番号</strong>：FTP <code>20/21</code>, SSH <code>22</code>, SMTP <code>25</code>, DNS <code>53</code>, HTTP <code>80</code>, POP3 <code>110</code>, IMAP <code>143</code>, HTTPS <code>443</code></li>
       </ul>
     </section>
 
-    <!-- 6. 当日チェックリスト -->
+    <!-- 7. 当日チェックリスト -->
     <section id="check">
-      <h2>6. 当日チェックリスト（タップでチェック可）</h2>
+      <h2>7. 当日チェックリスト（タップでチェック可）</h2>
       <ul class="check-list">
         <li><input type="checkbox" id="c1"><label for="c1"><strong>顔写真付きの本人確認書類（原本・有効期限内）</strong>を持った</label></li>
         <li><input type="checkbox" id="c2"><label for="c2"><strong>予約確認メール（受験番号・会場住所・開始時刻）</strong>を確認した</label></li>
